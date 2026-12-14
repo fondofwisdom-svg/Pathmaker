@@ -1,0 +1,2 @@
+id,variant,tags,tier,rarity,fleet pts,op cost,formation,range,attackRunRange,attackPositionOffset,num,role,role desc,refit,base value,,,,,,,,,,,,,number
+pm_guardian_wing,pm_guardian_Standard,"no_drop, no_sell, drone, auto_fighter, stay_in_front_of_ship, support0",0,,0,0,BOX,0,500,,4,SUPPORT,Shield Guardian,45,5000,,,,,,,,,,,,,900

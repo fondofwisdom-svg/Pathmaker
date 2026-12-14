@@ -1,0 +1,51 @@
+{
+  "displayName": "Independent Mount Test",
+  "fluxCapacitors": 0,
+  "fluxVents": 30,
+  "hullId": "pm_trial_pathmaker",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_trial_pathmaker_MountTest",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 050": "pm_ludds_stare",
+        "WS 051": "pm_ludds_stare",
+        "WS 052": "pm_ludds_stare",
+        "WS 053": "pm_ludds_stare",
+        "WS 054": "pm_ludds_stare",
+        "WS 055": "pm_ludds_stare",
+        "WS 056": "pm_ludds_stare"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 100": "mark9",
+        "WS 101": "hellbore",
+        "WS 110": "hellbore"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 102": "heavymg",
+        "WS 103": "heavymauler"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 104": "sabotpod",
+        "WS 105": "pilum",
+        "WS 106": "harpoonpod"
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "pm_ludds_bell": [
+    {
+      "file": "sounds/pathmaker/ludds_bell.ogg",
+      "pitch": 1,
+      "volume": 1
+    }
+  ],
+  "pm_ludds_dream_retreat": [
+    {
+      "file": "sounds/pathmaker/ludds_dream_retreat.ogg",
+      "pitch": 1,
+      "volume": 1
+    }
+  ],
+  "pm_stare_intro": [
+    {
+      "file": "sounds/sfx_wpn_energy/laser_intro.ogg",
+      "pitch": 1,
+      "volume": 0.22
+    }
+  ],
+  "pm_stare_loop": [
+    {
+      "file": "sounds/sfx_wpn_energy/laser_loop.ogg",
+      "pitch": 1,
+      "volume": 0.18
+    }
+  ],
+  "pm_breath_roar": [
+    {
+      "file": "sounds/sfx_engines/engine_01_lotek_03_cruiser.ogg",
+      "pitch": 1,
+      "volume": 1
+    }
+  ],
+  "pm_cargo_thrust": [
+    {
+      "file": "sounds/sfx_engines/engine_01_lotek_03_cruiser.ogg",
+      "pitch": 1,
+      "volume": 1
+    }
+  ],
+  "pm_guardian_thrust": [
+    {
+      "file": "sounds/sfx_engines/engine_01_lotek_00_fighter.ogg",
+      "pitch": 1,
+      "volume": 1
+    }
+  ],
+  "pm_retreat_thrust": [
+    {
+      "file": "sounds/sfx_engines/engine_01_lotek_04_capital.ogg",
+      "pitch": 1,
+      "volume": 1
+    }
+  ]
+}

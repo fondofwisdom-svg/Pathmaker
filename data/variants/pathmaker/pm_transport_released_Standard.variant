@@ -1,0 +1,27 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "pm_transport_released",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_transport_released_Standard",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 050": "pm_ludds_stare"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 060": "pm_ludds_prayers",
+        "WS 061": "pm_ludds_prayers"
+      }
+    }
+  ]
+}

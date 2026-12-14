@@ -1,0 +1,1 @@
+All 41 conventional mounts are populated with matching vanilla weapons. Inspect placement and firing arcs in combat. This is a visual and functional test, not a balanced loadout.

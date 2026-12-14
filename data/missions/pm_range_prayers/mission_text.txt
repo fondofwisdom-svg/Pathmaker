@@ -1,0 +1,1 @@
+Test broadside launches, shield hard flux, EMP and zero structural damage. Press F8 to detach a cargo module.

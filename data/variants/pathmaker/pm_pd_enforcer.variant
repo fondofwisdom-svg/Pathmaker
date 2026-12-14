@@ -1,0 +1,31 @@
+{
+  "displayName": "Missile trial",
+  "fluxCapacitors": 19,
+  "fluxVents": 20,
+  "hullId": "enforcer",
+  "hullMods": [
+    "targetingunit",
+    "fluxdistributor"
+  ],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_pd_enforcer",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 006": "sabot",
+        "WS 009": "sabot"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 007": "reaper",
+        "WS 008": "reaper"
+      }
+    }
+  ]
+}

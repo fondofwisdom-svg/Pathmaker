@@ -1,0 +1,80 @@
+{
+  "displayName": "Weapon Mount Test",
+  "fluxCapacitors": 0,
+  "fluxVents": 30,
+  "hullId": "pm_pathmaker",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_pathmaker_MountTest",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 030": "pm_ludds_answer"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 050": "pm_ludds_stare",
+        "WS 051": "pm_ludds_stare",
+        "WS 052": "pm_ludds_stare",
+        "WS 053": "pm_ludds_stare",
+        "WS 054": "pm_ludds_stare",
+        "WS 055": "pm_ludds_stare",
+        "WS 056": "pm_ludds_stare"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 100": "mark9",
+        "WS 101": "hellbore",
+        "WS 110": "hellbore"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 102": "heavymg",
+        "WS 103": "heavymauler"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 104": "sabotpod",
+        "WS 105": "pilum",
+        "WS 106": "harpoonpod",
+        "WS 107": "sabotpod"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "WS 000": "pm_assault_MountTest"
+    },
+    {
+      "WS 001": "pm_port_MountTest"
+    },
+    {
+      "WS 002": "pm_starboard_MountTest"
+    },
+    {
+      "WS 003": "pm_transport_MountTest"
+    },
+    {
+      "WS 004": "pm_transport_r_MountTest"
+    }
+  ],
+  "wings": [
+    "pm_guardian_wing",
+    "pm_guardian_wing"
+  ]
+}

@@ -1,0 +1,1 @@
+Test Ludd's Stare against missile-only opponents.

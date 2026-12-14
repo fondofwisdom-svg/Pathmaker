@@ -1,0 +1,28 @@
+{
+  "id": "pm_breath_plasma",
+  "specClass": "projectile",
+  "spawnType": "BALLISTIC_AS_BEAM",
+  "collisionClass": "RAY",
+  "collisionClassByFighter": "RAY_FIGHTER",
+  "length": 1,
+  "width": 1,
+  "hitGlowRadius": 0,
+  "fadeTime": 0.13,
+  "fringeColor": [
+    255,
+    158,
+    28,
+    0
+  ],
+  "coreColor": [
+    255,
+    242,
+    170,
+    0
+  ],
+  "textureType": "SMOOTH",
+  "textureScrollSpeed": -110,
+  "pixelsPerTexel": 6,
+  "passThroughMissiles": true,
+  "onFireEffect": "pathmaker.BreathShot"
+}

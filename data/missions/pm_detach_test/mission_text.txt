@@ -1,0 +1,1 @@
+Automatic detachment test. Modules are damaged sequentially without player intervention. Use autopilot or observe.

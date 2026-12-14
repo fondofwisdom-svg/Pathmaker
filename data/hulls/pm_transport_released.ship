@@ -1,0 +1,229 @@
+{
+  "bounds": [
+    132.01,
+    7.47,
+    119.01,
+    22.47,
+    119.01,
+    26.47,
+    117.01,
+    11.47,
+    93.01,
+    11.47,
+    89.01,
+    17.47,
+    65.01,
+    17.47,
+    46.01,
+    35.47,
+    32.01,
+    36.47,
+    25.01,
+    41.47,
+    13.01,
+    43.47,
+    -4.99,
+    42.47,
+    -7.99,
+    39.47,
+    -18.99,
+    39.47,
+    -22.99,
+    43.47,
+    -28.99,
+    43.47,
+    -31.99,
+    39.47,
+    -48.99,
+    39.47,
+    -51.99,
+    45.47,
+    -64.99,
+    45.47,
+    -69.99,
+    39.47,
+    -87.99,
+    39.47,
+    -111.99,
+    21.47,
+    -111.99,
+    1.47,
+    -98.99,
+    -10.53,
+    -106.99,
+    -16.53,
+    -105.99,
+    -28.53,
+    -116.99,
+    -35.53,
+    -116.99,
+    -53.53,
+    -104.99,
+    -59.53,
+    -104.99,
+    -75.53,
+    -111.99,
+    -84.53,
+    -111.99,
+    -103.53,
+    -100.99,
+    -111.53,
+    -76.99,
+    -114.53,
+    -74.99,
+    -117.53,
+    71.01,
+    -117.53,
+    114.01,
+    -109.53,
+    132.01,
+    -79.53
+  ],
+  "center": [
+    118.47,
+    131.99
+  ],
+  "collisionRadius": 163,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 44,
+      "length": 44,
+      "location": [
+        -109.22,
+        8.81
+      ],
+      "style": "LOW_TECH",
+      "width": 22
+    },
+    {
+      "angle": 180,
+      "contrailSize": 44,
+      "length": 44,
+      "location": [
+        -109.22,
+        -38.48
+      ],
+      "style": "LOW_TECH",
+      "width": 22
+    },
+    {
+      "angle": 180,
+      "contrailSize": 44,
+      "length": 44,
+      "location": [
+        -109.22,
+        -85.78
+      ],
+      "style": "LOW_TECH",
+      "width": 22
+    }
+  ],
+  "height": 264,
+  "hullId": "pm_transport_released",
+  "hullName": "Port cargo (released)",
+  "hullSize": "CRUISER",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 163,
+  "spriteName": "graphics/ships/pathmaker/pm2_cargo_l.png",
+  "style": "LOW_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "id": "WS 050",
+      "angle": 0,
+      "arc": 360,
+      "locations": [
+        26.01,
+        -43.53
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BUILT_IN"
+    },
+    {
+      "id": "WS 060",
+      "angle": 90,
+      "arc": 0,
+      "locations": [
+        27,
+        12
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "BUILT_IN"
+    },
+    {
+      "id": "WS 061",
+      "angle": 90,
+      "arc": 0,
+      "locations": [
+        -3,
+        12
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "BUILT_IN"
+    },
+    {
+      "id": "WS 100",
+      "angle": 90,
+      "arc": 20,
+      "locations": [
+        89.82,
+        -41.9
+      ],
+      "mount": "HARDPOINT",
+      "size": "LARGE",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 102",
+      "angle": 0,
+      "arc": 360,
+      "locations": [
+        30.18,
+        -95.79
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "id": "WS 103",
+      "angle": 0,
+      "arc": 360,
+      "locations": [
+        -71.13,
+        14.87
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "id": "WS 104",
+      "angle": 0,
+      "arc": 360,
+      "locations": [
+        -71.13,
+        -95.79
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    }
+  ],
+  "width": 237,
+  "builtInWeapons": {
+    "WS 050": "pm_ludds_stare",
+    "WS 060": "pm_ludds_prayers",
+    "WS 061": "pm_ludds_prayers"
+  },
+  "builtInMods": [
+    "pm_weapon_housings"
+  ]
+}

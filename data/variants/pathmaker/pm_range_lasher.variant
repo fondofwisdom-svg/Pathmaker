@@ -1,0 +1,11 @@
+{
+  "displayName": "Frigate target",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "lasher",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_range_lasher",
+  "weaponGroups": []
+}

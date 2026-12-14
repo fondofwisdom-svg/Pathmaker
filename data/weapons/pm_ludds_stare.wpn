@@ -1,0 +1,53 @@
+{
+  "specClass": "beam",
+  "id": "pm_ludds_stare",
+  "type": "ENERGY",
+  "size": "SMALL",
+  "collisionClass": "RAY",
+  "collisionClassByFighter": "RAY_FIGHTER",
+  "turretSprite": "graphics/weapons/pm_stare_blank.png",
+  "hardpointSprite": "graphics/weapons/pm_stare_blank.png",
+  "turretOffsets": [
+    0,
+    0
+  ],
+  "turretAngleOffsets": [
+    0
+  ],
+  "hardpointOffsets": [
+    0,
+    0
+  ],
+  "hardpointAngleOffsets": [
+    0
+  ],
+  "fringeColor": [
+    255,
+    190,
+    20,
+    255
+  ],
+  "coreColor": [
+    255,
+    255,
+    165,
+    255
+  ],
+  "glowColor": [
+    255,
+    220,
+    50,
+    255
+  ],
+  "width": 6.0,
+  "textureType": "ROUGH",
+  "textureScrollSpeed": 64.0,
+  "pixelsPerTexel": 5.0,
+  "pierceSet": [
+    "PROJECTILE_FF",
+    "PROJECTILE_NO_FF",
+    "PROJECTILE_FIGHTER"
+  ],
+  "fireSoundOne": "pm_stare_intro",
+  "fireSoundTwo": "pm_stare_loop"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "pm_prayer_missile",
+  "specClass": "missile",
+  "missileType": "MISSILE",
+  "sprite": "graphics/weapons/pathmaker/prayer_missile.png",
+  "size": [
+    7,
+    19
+  ],
+  "center": [
+    3.5,
+    9.5
+  ],
+  "collisionRadius": 8,
+  "collisionClass": "MISSILE_NO_FF",
+  "explosionColor": [
+    255,
+    220,
+    80,
+    150
+  ],
+  "explosionRadius": 18,
+  "flameoutTime": 2,
+  "armingTime": 0.15,
+  "noEngineGlowTime": 0,
+  "fadeTime": 0.5,
+  "engineSpec": {
+    "turnAcc": 120,
+    "turnRate": 80,
+    "acc": 220,
+    "dec": 180,
+    "maxSpeed": 200
+  },
+  "engineSlots": [
+    {
+      "id": "ES1",
+      "loc": [
+        -9,
+        0
+      ],
+      "style": "CUSTOM",
+      "width": 5,
+      "length": 15,
+      "angle": 180,
+      "styleSpec": {
+        "mode": "QUAD_STRIP",
+        "engineColor": [
+          255,
+          175,
+          55,
+          255
+        ],
+        "contrailDuration": 1.5,
+        "contrailWidthMult": 1.4,
+        "contrailWidthAddedFractionAtEnd": 2,
+        "contrailMinSeg": 5,
+        "contrailMaxSpeedMult": 0,
+        "contrailAngularVelocityMult": 0.5,
+        "contrailSpawnDistMult": 0.6,
+        "contrailColor": [
+          200,
+          170,
+          100,
+          100
+        ],
+        "type": "SMOKE"
+      }
+    }
+  ],
+  "onHitEffect": "pathmaker.PrayerImpact",
+  "maxFlightTime": 35
+}

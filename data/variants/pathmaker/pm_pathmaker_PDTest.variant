@@ -1,0 +1,43 @@
+{
+  "displayName": "Point defense trial",
+  "fluxCapacitors": 0,
+  "fluxVents": 30,
+  "hullId": "pm_pathmaker",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_pathmaker_PDTest",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 050": "pm_ludds_stare",
+        "WS 051": "pm_ludds_stare",
+        "WS 052": "pm_ludds_stare",
+        "WS 053": "pm_ludds_stare",
+        "WS 054": "pm_ludds_stare",
+        "WS 055": "pm_ludds_stare",
+        "WS 056": "pm_ludds_stare"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "WS 000": "pm_assault_CannonTest"
+    },
+    {
+      "WS 001": "pm_port_CannonTest"
+    },
+    {
+      "WS 002": "pm_starboard_CannonTest"
+    },
+    {
+      "WS 003": "pm_transport_CannonTest"
+    },
+    {
+      "WS 004": "pm_transport_r_CannonTest"
+    }
+  ],
+  "wings": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "pm_ludds_breath",
+  "type": "ENERGY",
+  "size": "MEDIUM",
+  "turretSprite": "graphics/weapons/pathmaker/breath_nozzle.png",
+  "hardpointSprite": "graphics/weapons/pathmaker/breath_nozzle.png",
+  "turretOffsets": [
+    38,
+    0
+  ],
+  "turretAngleOffsets": [
+    0
+  ],
+  "hardpointOffsets": [
+    38,
+    0
+  ],
+  "hardpointAngleOffsets": [
+    0
+  ],
+  "everyFrameEffect": "pathmaker.BreathEffect",
+  "specClass": "projectile",
+  "projectileSpecId": "pm_breath_plasma",
+  "barrelMode": "LINKED",
+  "animationType": "NONE",
+  "displayArcRadius": 300
+}

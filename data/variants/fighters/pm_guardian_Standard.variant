@@ -1,0 +1,10 @@
+{
+  "quality": 0,
+  "displayName": "Shield Guardian",
+  "hullId": "pm_guardian",
+  "variantId": "pm_guardian_Standard",
+  "fluxVents": 0,
+  "fluxCapacitors": 0,
+  "mods": [],
+  "weaponGroups": []
+}

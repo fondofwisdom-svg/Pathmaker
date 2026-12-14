@@ -1,0 +1,1 @@
+Stationary test targets. F8 releases one module at a time. Restart the mission to restore all targets. This is a test range, not a balanced battle.

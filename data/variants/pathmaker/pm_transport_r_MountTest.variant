@@ -1,0 +1,43 @@
+{
+  "displayName": "Weapon Mount Test",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "pm_transport_r",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_transport_r_MountTest",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 050": "pm_ludds_stare"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 060": "pm_ludds_prayers",
+        "WS 061": "pm_ludds_prayers"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 100": "hurricane"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 102": "vulcan",
+        "WS 103": "lightac",
+        "WS 104": "lightmg"
+      }
+    }
+  ]
+}

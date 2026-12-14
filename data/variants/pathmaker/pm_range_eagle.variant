@@ -1,0 +1,11 @@
+{
+  "displayName": "Cruiser target",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "eagle",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_range_eagle",
+  "weaponGroups": []
+}

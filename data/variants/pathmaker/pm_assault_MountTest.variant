@@ -1,0 +1,50 @@
+{
+  "displayName": "Weapon Mount Test",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "pm_assault",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_assault_MountTest",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 100": "harpoon",
+        "WS 101": "annihilator",
+        "WS 102": "hammer",
+        "WS 103": "harpoon",
+        "WS 104": "annihilator",
+        "WS 105": "hammer",
+        "WS 106": "harpoon",
+        "WS 107": "annihilator"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 108": "hurricane",
+        "WS 109": "hurricane"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 110": "heavyac",
+        "WS 111": "heavymg"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 112": "lightac",
+        "WS 113": "lightmg"
+      }
+    }
+  ]
+}

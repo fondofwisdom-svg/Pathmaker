@@ -1,0 +1,179 @@
+{
+  "bounds": [
+    -32.59,
+    73.47,
+    -37.59,
+    40.47,
+    -37.59,
+    -44.53,
+    -48.59,
+    -74.53,
+    -41.59,
+    -74.53,
+    -36.59,
+    -66.53,
+    -30.59,
+    -67.53,
+    -27.59,
+    -63.53,
+    -5.59,
+    -61.53,
+    0.348,
+    -55.53,
+    14.798,
+    -53.53,
+    17.349,
+    -47.53,
+    9.698,
+    -45.53,
+    9.698,
+    -42.53,
+    17.349,
+    -40.53,
+    30.098,
+    -30.53,
+    36.048,
+    -19.53,
+    37.748,
+    -9.53,
+    36.048,
+    7.47,
+    30.948,
+    18.47,
+    17.349,
+    30.47,
+    10.549,
+    32.47,
+    15.649,
+    34.47,
+    17.349,
+    39.47,
+    2.049,
+    44.47,
+    3.748,
+    48.47,
+    12.248,
+    50.47,
+    11.399,
+    57.47,
+    -15.59,
+    57.47,
+    -8.59,
+    64.47,
+    -11.59,
+    69.47,
+    -29.59,
+    69.47
+  ],
+  "center": [
+    75.47,
+    48.59
+  ],
+  "collisionRadius": 94,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 24,
+      "length": 36,
+      "width": 15,
+      "location": [
+        -44.59,
+        21.11
+      ],
+      "style": "LOW_TECH"
+    },
+    {
+      "angle": 180,
+      "contrailSize": 24,
+      "length": 36,
+      "width": 15,
+      "location": [
+        -44.59,
+        -21.17
+      ],
+      "style": "LOW_TECH"
+    }
+  ],
+  "height": 97,
+  "hullId": "pm_starboard_released",
+  "hullName": "Starboard bastion (released)",
+  "hullSize": "DESTROYER",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 94,
+  "spriteName": "graphics/ships/pathmaker/pm2_starboard_released.png",
+  "style": "LOW_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "id": "WS 050",
+      "angle": 0,
+      "arc": 360,
+      "locations": [
+        -7.59,
+        -5.53
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BUILT_IN"
+    },
+    {
+      "id": "WS 070",
+      "angle": 25,
+      "arc": 145,
+      "locations": [
+        -27.409999999999997,
+        7.469999999999999
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BUILT_IN"
+    },
+    {
+      "id": "WS 100",
+      "angle": 25,
+      "arc": 10,
+      "locations": [
+        -8.73,
+        28.44
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 101",
+      "angle": 0,
+      "arc": 180,
+      "locations": [
+        16.41,
+        -6.76
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "id": "WS 102",
+      "angle": -25,
+      "arc": 10,
+      "locations": [
+        -8.73,
+        -41.24
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    }
+  ],
+  "width": 151,
+  "builtInWeapons": {
+    "WS 050": "pm_ludds_stare",
+    "WS 070": "pm_ludds_breath"
+  },
+  "builtInMods": [
+    "pm_weapon_housings"
+  ]
+}

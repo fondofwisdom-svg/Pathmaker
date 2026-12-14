@@ -1,0 +1,27 @@
+{
+  "id": "pm_ludds_prayers",
+  "specClass": "projectile",
+  "type": "MISSILE",
+  "size": "SMALL",
+  "turretSprite": "graphics/weapons/pathmaker/prayer_0_0.png",
+  "hardpointSprite": "graphics/weapons/pathmaker/prayer_0_0.png",
+  "hardpointOffsets": [
+    0,
+    0
+  ],
+  "turretOffsets": [
+    0,
+    0
+  ],
+  "hardpointAngleOffsets": [
+    0
+  ],
+  "turretAngleOffsets": [
+    0
+  ],
+  "barrelMode": "ALTERNATING",
+  "animationType": "NONE",
+  "projectileSpecId": "pm_prayer_missile",
+  "everyFrameEffect": "pathmaker.PrayerLauncher",
+  "fireSoundTwo": "pilum_lrm_fire"
+}

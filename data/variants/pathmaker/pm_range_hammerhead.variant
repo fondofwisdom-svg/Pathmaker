@@ -1,0 +1,11 @@
+{
+  "displayName": "Destroyer target",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "hammerhead",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_range_hammerhead",
+  "weaponGroups": []
+}

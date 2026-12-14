@@ -1,0 +1,336 @@
+{
+  "bounds": [
+    -30.71,
+    156.17,
+    -32.71,
+    151.17,
+    -69.71,
+    131.17,
+    -86.71,
+    82.17,
+    -86.71,
+    33.17,
+    -64.71,
+    23.17,
+    -64.71,
+    -29.83,
+    -86.71,
+    -38.83,
+    -86.71,
+    -86.83,
+    -69.71,
+    -134.83,
+    -31.71,
+    -155.83,
+    -30.71,
+    -160.83,
+    -30.71,
+    -147.83,
+    -37.71,
+    -143.83,
+    -38.71,
+    -134.83,
+    -20.71,
+    -130.83,
+    -7.71,
+    -116.83,
+    9.78,
+    -111.83,
+    16.43,
+    -102.83,
+    15.48,
+    -89.83,
+    -3.71,
+    -88.83,
+    -2.71,
+    -68.83,
+    10.73,
+    -63.83,
+    14.53,
+    -54.83,
+    29.73,
+    -50.83,
+    32.58,
+    -44.83,
+    39.23,
+    -43.83,
+    47.78,
+    -35.83,
+    47.78,
+    -23.83,
+    24.98,
+    -16.83,
+    35.43,
+    -9.83,
+    75.33,
+    -9.83,
+    74.38,
+    4.17,
+    35.43,
+    3.17,
+    24.98,
+    10.17,
+    46.83,
+    17.17,
+    47.78,
+    30.17,
+    38.28,
+    38.17,
+    33.53,
+    38.17,
+    28.78,
+    45.17,
+    13.58,
+    49.17,
+    9.78,
+    58.17,
+    -3.71,
+    62.17,
+    -4.71,
+    82.17,
+    13.58,
+    82.17,
+    16.43,
+    85.17,
+    16.43,
+    97.17,
+    10.73,
+    105.17,
+    -6.71,
+    110.17,
+    -19.71,
+    124.17,
+    -38.71,
+    129.17,
+    -38.71,
+    136.17,
+    -30.71,
+    141.17
+  ],
+  "center": [
+    266.17,
+    87.71
+  ],
+  "collisionRadius": 169,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 36,
+      "width": 16,
+      "location": [
+        -62.29,
+        133.17
+      ],
+      "style": "LOW_TECH"
+    },
+    {
+      "angle": 180,
+      "contrailSize": 30,
+      "length": 36,
+      "width": 16,
+      "location": [
+        -66.29,
+        -132.83
+      ],
+      "style": "LOW_TECH"
+    },
+    {
+      "angle": 180,
+      "contrailSize": 42,
+      "length": 60,
+      "width": 32,
+      "location": [
+        -64,
+        0
+      ],
+      "style": "LOW_TECH"
+    }
+  ],
+  "height": 175,
+  "hullId": "pm_assault_released",
+  "hullName": "Ludd\u2019s Answer assault section (released)",
+  "hullSize": "DESTROYER",
+  "shieldCenter": [
+    0,
+    0
+  ],
+  "shieldRadius": 169,
+  "spriteName": "graphics/ships/pathmaker/pm2_front.png",
+  "style": "LOW_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "id": "WS 100",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        24.91,
+        27.14
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 101",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        24.91,
+        -35.9
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 102",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        2.71,
+        29.28
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 103",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        2.71,
+        -38.04
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 104",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        -25.23,
+        32.15
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 105",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        -25.23,
+        -40.91
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 106",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        -53.88,
+        35.01
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 107",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        -53.88,
+        -43.77
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 108",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        -18.06,
+        75.84
+      ],
+      "mount": "HARDPOINT",
+      "size": "LARGE",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 109",
+      "angle": 0,
+      "arc": 10,
+      "locations": [
+        -18.06,
+        -84.6
+      ],
+      "mount": "HARDPOINT",
+      "size": "LARGE",
+      "type": "MISSILE"
+    },
+    {
+      "id": "WS 110",
+      "angle": 35,
+      "arc": 120,
+      "locations": [
+        -58.17,
+        104.49
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "id": "WS 111",
+      "angle": -35,
+      "arc": 120,
+      "locations": [
+        -58.17,
+        -113.25
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "id": "WS 112",
+      "angle": 25,
+      "arc": 90,
+      "locations": [
+        -52.44,
+        72.98
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "id": "WS 113",
+      "angle": -25,
+      "arc": 90,
+      "locations": [
+        -52.44,
+        -81.74
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    }
+  ],
+  "width": 532,
+  "builtInMods": [
+    "pm_weapon_housings"
+  ]
+}

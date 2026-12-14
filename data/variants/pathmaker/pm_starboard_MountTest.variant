@@ -1,0 +1,41 @@
+{
+  "displayName": "Weapon Mount Test",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "pm_starboard",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_starboard_MountTest",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 050": "pm_ludds_stare"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 070": "pm_ludds_breath"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 100": "harpoon",
+        "WS 102": "hammer"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 101": "heavyac"
+      }
+    }
+  ]
+}

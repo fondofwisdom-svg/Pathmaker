@@ -1,0 +1,12 @@
+{
+  "displayName": "Unarmed Test",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "hullId": "pm_assault",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "pm_assault_CannonTest",
+  "weaponGroups": [],
+  "wings": []
+}

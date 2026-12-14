@@ -1,0 +1,1 @@
+Release the rammer with F8 against a single unarmed Eagle cruiser with a raised shield. Native collision experiment: the target can be pushed by impacts. No cannon fire is needed.
