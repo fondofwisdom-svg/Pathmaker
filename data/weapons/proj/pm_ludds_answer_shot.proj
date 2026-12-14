@@ -33,5 +33,5 @@
   "passThroughFighters": true,
   "passThroughFightersOnlyWhenDestroyed": true,
   "bulletSprite": "graphics/weapons/pathmaker/flaming_hammer.png",
-  "onFireEffect": "pathmaker.LuddsAnswer"
+  "onFireEffect": "pathmaker.weapons.answer.LuddsAnswer"
 }

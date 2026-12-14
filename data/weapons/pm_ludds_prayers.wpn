@@ -22,6 +22,6 @@
   "barrelMode": "ALTERNATING",
   "animationType": "NONE",
   "projectileSpecId": "pm_prayer_missile",
-  "everyFrameEffect": "pathmaker.PrayerLauncher",
+  "everyFrameEffect": "pathmaker.weapons.prayers.PrayerLauncher",
   "fireSoundTwo": "pilum_lrm_fire"
 }

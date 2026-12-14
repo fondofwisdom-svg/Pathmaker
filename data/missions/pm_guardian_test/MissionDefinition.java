@@ -6,6 +6,7 @@ import com.fs.starfarer.api.mission.FleetSide;
 import com.fs.starfarer.api.mission.MissionDefinitionAPI;
 import com.fs.starfarer.api.mission.MissionDefinitionPlugin;
 
+// Mission script: Pathmaker with guardian wings vs five ships, GuardianFormation holds the shield ring.
 public class MissionDefinition implements MissionDefinitionPlugin {
     @Override
     public void defineMission(MissionDefinitionAPI api) {
@@ -23,7 +24,7 @@ public class MissionDefinition implements MissionDefinitionPlugin {
         api.addToFleet(FleetSide.ENEMY, "enforcer_Assault", FleetMemberType.SHIP, false);
 
         api.initMap(-14000f, 14000f, -11000f, 11000f);
-        api.addPlugin(new pathmaker.GuardianFormation());
+        api.addPlugin(new pathmaker.guardians.GuardianFormation());
         api.addBriefingItem("Eight unarmed guardians orbit the Pathmaker in equal spacing.");
         api.addBriefingItem("Each guardian projects one 45-degree green shield segment centered on the Pathmaker.");
         api.addBriefingItem("Survivors redistribute evenly; eight complete the circle. Each shield unfolds in 0.8 seconds after joining or recovering.");

@@ -24,5 +24,5 @@
   "textureScrollSpeed": -110,
   "pixelsPerTexel": 6,
   "passThroughMissiles": true,
-  "onFireEffect": "pathmaker.BreathShot"
+  "onFireEffect": "pathmaker.weapons.breath.BreathShot"
 }

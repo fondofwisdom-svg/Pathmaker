@@ -67,6 +67,6 @@
       }
     }
   ],
-  "onHitEffect": "pathmaker.PrayerImpact",
+  "onHitEffect": "pathmaker.weapons.prayers.PrayerImpact",
   "maxFlightTime": 35
 }
