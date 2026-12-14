@@ -18,7 +18,7 @@
   "hardpointAngleOffsets": [
     0
   ],
-  "everyFrameEffect": "pathmaker.BreathEffect",
+  "everyFrameEffect": "pathmaker.weapons.breath.BreathEffect",
   "specClass": "projectile",
   "projectileSpecId": "pm_breath_plasma",
   "barrelMode": "LINKED",

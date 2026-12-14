@@ -1,3 +1,3 @@
 name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
-Sacrificial Architecture,pm_martyrdom,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.Martyrdom,Damaged modules separate and pursue enemies.,,,graphics/hullmods/detach_always.png
-Integrated Weapon Housings,pm_weapon_housings,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.WeaponHousings,Integrated weapon appearance and recoil.,,,graphics/hullmods/detach_always.png
+Sacrificial Architecture,pm_martyrdom,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.martyrdom.Martyrdom,Damaged modules separate and pursue enemies.,,,graphics/hullmods/detach_always.png
+Integrated Weapon Housings,pm_weapon_housings,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.housings.WeaponHousings,Integrated weapon appearance and recoil.,,,graphics/hullmods/detach_always.png
