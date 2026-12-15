@@ -1,3 +1,12 @@
+## V0.9.40 — refinement and polish
+- Lock the core's Guardian wings to native Regroup mode (the isolated experiment was confirmed in-game); retain automatic orbital shields and native replacements. Smooth slot redistribution with a bounded 45-degree/second correction relative to the unchanged 10-degree/second orbit.
+- Detached player modules are flagged as allies on both the spawned fleet member and combat ship; retain their original combat owner and autonomous pursuit AI.
+- Ludd's Stare: 25 to 35 DPS, impact 30 to 22.5. Other weapon stats unchanged.
+- Released Rammer base speed: 600 to 200. Keep the +400 committed-charge bonus and Burn Drive; cancel both on loss of a valid target. Temporary separation protection/speed remains unchanged.
+- Attached cargo engines use an 18% idle exhaust level and gradual throttle transitions. Existing engine-health-scaled propulsion stats unchanged.
+- Show the existing built-in Sacrificial Architecture tooltip with cargo propulsion bonuses; hide Faithful Flock from installable hullmod selection while retaining built-in visibility. Update Ludd's Reversal flavor text.
+- No change to the core hull classification, Breath, orbital shield stats or replacement times. Campaign exhaust and weapon housing artwork remain deferred.
+
 ## V0.9.39 — targeting patch
 - Ludd's Breath no longer deliberately targets fighters; incidental damage remains unchanged.
 - Ludd's Answer uses a dedicated autofire controller checking actual forward hull/shield intersections, including stations and modules. Manual fire and weapon stats unchanged.

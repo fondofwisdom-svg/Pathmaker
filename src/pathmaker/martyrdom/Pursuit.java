@@ -108,8 +108,7 @@ final class Pursuit implements ShipAIPlugin {
         }
         if (!isValidTarget(target)) {
             ramAligned = false;
-            charging = false;
-            releasedShip.getMutableStats().getMaxSpeed().unmodify(RAM_CHARGE_SPEED_ID);
+            if (charging) cancelCharge();
             target = chooseTarget(engine);
             if (!isValidTarget(target)) {
                 releasedShip.giveCommand(ShipCommand.DECELERATE, null, 0);

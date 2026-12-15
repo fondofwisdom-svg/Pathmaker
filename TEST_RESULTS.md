@@ -1,3 +1,7 @@
+## V0.9.40 — refinement and polish
+PASS: 31 production Java sources compiled to Java 8 against local Starsector and Nexerelin libraries; all 141 headless regression assertions pass (124 existing, 17 new). New tests cover smooth slot redistribution, Regroup command override, exhaust throttle interpolation, ally designation and Rammer charge cancellation. Production JAR contains 55 classes and matches the clean compile. CSV comparison against v0.9.39 confirms only approved weapon, released Rammer, hullmod and system description fields changed. No development missions or external libraries packaged.
+Native verification: user confirmed Regroup in the isolated v0.9.39 experiment. Full v0.9.40 gameplay has not been run here. Verify Guardian replacement and repositioning, blue allied icons/non-commandability and original combat allegiance, native exhaust rendering, tooltip visibility, missile knockback/DPS, Rammer separation/charge and recovery, and normal campaign battle completion. Burn Drive and temporary separation can modify the nominal 200/600 Rammer speed. No claim of native speed cap. Campaign exhaust remains deferred.
+
 ## V0.9.39 — targeting patch
 - PASS 31 Java sources compiled, 124 headless assertions (119 previous plus 5 targeting checks), clean JAR and bytecode equivalence.
 - Targeting doubles verify fighter exclusion, station-module intersection, friendly obstruction and out-of-range/no-intersection rejection. Native autofire timing, moving targets and station combat still require gameplay verification.

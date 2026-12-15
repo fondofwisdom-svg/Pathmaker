@@ -20,3 +20,7 @@ The Python `check_*.py` scripts and art-generation scripts are retained as devel
 ## Native checks
 
 Use a fresh Nexerelin Pathmaker start and normal combat/refit simulation. Check logistics and recruitment, weapon tooltips and firing arcs, AI engagement, built-in Guardian formation, detachment damage transfer, and automatic stern-first retreat. Check for crashes and unintended self-damage. The public build intentionally contains no development missions.
+
+### V0.9.40 checks
+
+Verify the core has zero-flux boost when otherwise eligible and Guardians orbit with Regroup locked. Destroy a Guardian and observe the redistribution and replacement. Confirm player-side released modules are blue, autonomous and still hostile to enemy ships; check normal post-battle resolution. Observe idle cargo exhaust, gradual thrust changes, and damaged engine scaling. Verify the Faithful Flock and Sacrificial Architecture built-in tooltips and absence from ordinary hullmod selection. Test Rammer travel and charge with Burn Drive, and Stare against missile-heavy enemies.

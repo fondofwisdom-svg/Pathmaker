@@ -130,6 +130,9 @@ public class Martyrdom extends BaseHullMod {
         private static final float CARGO_TURN_RATE_BONUS = 1f;
         private static final float CARGO_TURN_ACCELERATION_BONUS = 2f;
         private final Map<ShipAPI, Float> cargoContributions = new IdentityHashMap<>();
+        private final Map<ShipAPI, Float> cargoFlames = new IdentityHashMap<>();
+        private static final float CARGO_IDLE_FLAME = .18f;
+        private static final float CARGO_FLAME_RESPONSE = 3f;
 
         private final EngagementPersonality engagement = new EngagementPersonality();
         private final List<Pursuit> releasedModules = new ArrayList<>();
@@ -158,6 +161,7 @@ public class Martyrdom extends BaseHullMod {
                 return;
             }
 
+            cargoFlames.keySet().removeIf(module -> !module.isAlive() || !engine.isEntityInPlay(module));
             detonateDestroyedReleasedModules(engine);
             // Copy the list: releasing a module spawns a ship while we loop.
             for (ShipAPI core : new ArrayList<>(engine.getShips())) {
@@ -200,7 +204,7 @@ public class Martyrdom extends BaseHullMod {
             for (ShipAPI module : core.getChildModulesCopy()) {
                 if (PathmakerShips.isDetachableModule(module) && module.isAlive()) advanceModule(engine, core, module, retreating, amount);
             }
-            updateCargoPropulsion(engine, core);
+            updateCargoPropulsion(engine, core, amount);
             boolean bareCore = !hasAttachedModule(core);
             if (!hasLiveAssaultModule(engine, core)) CoreArtwork.expose(core, bareCore);
             if (retreating && bareCore) {
@@ -284,7 +288,7 @@ public class Martyrdom extends BaseHullMod {
         }
 
         // Lights the transport modules' engines while the core thrusts and adds speed per working nozzle share.
-        private void updateCargoPropulsion(CombatEngineAPI engine, ShipAPI core) {
+        private void updateCargoPropulsion(CombatEngineAPI engine, ShipAPI core, float amount) {
             float propulsionContribution = 0f;
             boolean thrusting = core.getEngineController().isAccelerating() && !core.getEngineController().isFlamedOut();
             for (ShipAPI module : core.getChildModulesCopy()) {
@@ -292,7 +296,9 @@ public class Martyrdom extends BaseHullMod {
                 if (!hullId.equals(PathmakerIds.TRANSPORT_HULL) && !hullId.equals(PathmakerIds.STARBOARD_TRANSPORT_HULL)) continue;
                 if (!module.isAlive() || module.isHulk() || !engine.isEntityInPlay(module)) continue;
                 ShipEngineControllerAPI engineController = module.getEngineController();
-                if (engineController == null || engineController.isFlamedOut()) continue;
+                if (engineController == null || engineController.isFlamedOut()) { cargoFlames.remove(module); continue; }
+                float flame = nextCargoFlame(cargoFlames.getOrDefault(module, CARGO_IDLE_FLAME), thrusting, amount);
+                cargoFlames.put(module, flame);
 
                 float nozzleCount = 0f;
                 float workingNozzles = 0f;
@@ -300,12 +306,11 @@ public class Martyrdom extends BaseHullMod {
                     nozzleCount++;
                     if (!nozzle.isDisabled() && !nozzle.isPermanentlyDisabled()) {
                         workingNozzles++;
-                        engineController.setFlameLevel(nozzle.getEngineSlot(), thrusting ? 1f : 0f);
+                        engineController.setFlameLevel(nozzle.getEngineSlot(), flame);
                     }
                 }
                 if (nozzleCount > 0f) propulsionContribution += workingNozzles / nozzleCount;
                 if (thrusting && workingNozzles > 0f) {
-                    engineController.forceShowAccelerating();
                     // Loops must be requested every frame to keep playing.
                     Global.getSoundPlayer().playLoop("pm_cargo_thrust", module, 1f, .18f * (workingNozzles / nozzleCount),
                             module.getLocation(), core.getVelocity(), .15f, .25f);
@@ -319,6 +324,11 @@ public class Martyrdom extends BaseHullMod {
                         + "; speed=" + core.getMutableStats().getMaxSpeed().getModifiedValue()
                         + "; acceleration=" + core.getMutableStats().getAcceleration().getModifiedValue());
             }
+        }
+
+        static float nextCargoFlame(float current, boolean thrusting, float amount) {
+            float target = thrusting ? 1f : CARGO_IDLE_FLAME;
+            return target + (current - target) * (float) Math.exp(-CARGO_FLAME_RESPONSE * Math.max(0f, amount));
         }
 
         static void applyCargoContribution(MutableShipStatsAPI stats, float contribution) {
@@ -429,7 +439,7 @@ public class Martyrdom extends BaseHullMod {
             releasedShip.setHulkChanceOverride(0f);
             releasedShip.setExplosionScale(.35f);
             releasedShip.setOwner(core.getOwner());
-            releasedShip.setAlly(core.isAlly());
+            releasedShip.setAlly(releasedIsAlly(core));
             releasedShip.setHoldFire(false);
             ReleasedDamage.transfer(attachedModule, releasedShip);
             copyWeaponState(releasedShip, attachedWeaponsBySlot);
@@ -471,6 +481,11 @@ public class Martyrdom extends BaseHullMod {
         return 0f;
     }
 
+    // Preserve allegiance; only the player-side craft become non-commandable allies.
+    static boolean releasedIsAlly(ShipAPI core) {
+        return core.getOwner() == PathmakerIds.PLAYER_OWNER || core.isAlly();
+    }
+
     // Builds a fleet member from the module's loadout on the "_released" hull and spawns it with spawnFleetMember.
     private static ShipAPI spawnReleasedShip(CombatEngineAPI engine, ShipAPI core, ShipAPI attachedModule, String hullId,
                                              Vector2f releaseLocation, float releaseFacing) {
@@ -485,7 +500,7 @@ public class Martyrdom extends BaseHullMod {
 
         FleetMemberAPI member = Global.getFactory().createFleetMember(FleetMemberType.SHIP, variant);
         member.setOwner(core.getOwner());
-        member.setAlly(core.isAlly());
+        member.setAlly(releasedIsAlly(core));
         member.setShipName(attachedModule.getHullSpec().getHullName());
         member.getRepairTracker().setCR(RELEASED_CR);
 

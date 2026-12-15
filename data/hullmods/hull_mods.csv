@@ -1,8 +1,8 @@
 name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
-Sacrificial Architecture,pm_martyrdom,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.martyrdom.Martyrdom,Damaged modules separate and pursue enemies.,,,graphics/hullmods/detach_always.png
+Sacrificial Architecture,pm_martyrdom,0,0,Luddic Path,,,0,TRUE,TRUE,FALSE,0,0,0,0,pathmaker.martyrdom.Martyrdom,"Critically damaged modules detach and undertake autonomous sacrificial attacks. Two fully operational cargo modules contribute +50 maximum speed, +27.5 acceleration, +6 deceleration, +2 maximum turn rate and +4 turn acceleration. Each cargo module supplies half of these bonuses, scaled by its working engine nozzles; disabled, flamed-out or detached modules lose their contribution. Retreat sacrifices remaining modules.",,,graphics/hullmods/detach_always.png
 Integrated Weapon Housings,pm_weapon_housings,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.housings.WeaponHousings,Integrated weapon appearance and recoil.,,,graphics/hullmods/detach_always.png
 Guardian Flux Recovery,pm_guardian_flux,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.guardians.GuardianFlux,Allows normal hard flux dissipation with shields raised.,,,graphics/hullmods/detach_always.png
-The Faithful Flock,pm_faithful_flock,0,0,Luddic Path,,,0,FALSE,FALSE,FALSE,0,0,0,0,pathmaker.campaign.FaithfulFlock,"With Luddic Path reputation of +50 or more, recruits 1 crew per day in populated systems, 3 in Church or player colony systems, and 5 in Path colony systems. Does not stack and respects fleet crew capacity.
+The Faithful Flock,pm_faithful_flock,0,0,Luddic Path,,,0,FALSE,TRUE,FALSE,0,0,0,0,pathmaker.campaign.FaithfulFlock,"With Luddic Path reputation of +50 or more, recruits 1 crew per day in populated systems, 3 in Church or player colony systems, and 5 in Path colony systems. Does not stack and respects fleet crew capacity.
 
 Wherever the Pathmaker travels, the faithful gather to offer provisions, prayers, and their lives in service of the crusade.
 

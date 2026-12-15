@@ -42,7 +42,8 @@ public class GuardianFormation extends BaseEveryFrameCombatPlugin {
     private static final float SHIELD_RADIUS = 410f;
     private static final float SHIELD_ARC = 45f;
     private static final float ORBIT_DEGREES_PER_SECOND = 10f;
-    private static final float REDISTRIBUTE_DEGREES_PER_SECOND = 120f;
+    private static final float REDISTRIBUTE_DEGREES_PER_SECOND = 45f;
+    private static final float MIN_REDISTRIBUTE_TIME = 1.2f;
     private static final float UNFOLD_TIME = 0.8f;
     private static final float LAUNCH_TIME = 2.5f;
     // How far aft of the launch slot the scripted launch starts (the painted bay centre).
@@ -51,7 +52,7 @@ public class GuardianFormation extends BaseEveryFrameCombatPlugin {
     private static final Color SHIELD_RING = new Color(143, 224, 145, 220);
 
     // Per-guardian state: current angle around the core, shield unfold time, launch in progress.
-    private final Map<ShipAPI, Float> formationAngles = new IdentityHashMap<>();
+    private final Map<ShipAPI, OrbitSlot> formationAngles = new IdentityHashMap<>();
     private final Map<ShipAPI, Float> unfoldTimes = new IdentityHashMap<>();
     private final Map<ShipAPI, Launch> launches = new IdentityHashMap<>();
     private final Set<ShipAPI> liveThisFrame = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -86,8 +87,8 @@ public class GuardianFormation extends BaseEveryFrameCombatPlugin {
 
         liveThisFrame.clear();
         for (ShipAPI core : cores) {
-            // Keep fighters out ("regroup" off) so the carrier doesn't recall guardians.
-            core.setPullBackFighters(false);
+            // Keep native fighter commands in Regroup; our controller independently maintains orbit.
+            core.setPullBackFighters(true);
             List<ShipAPI> guardians = findGuardians(engine, core);
             if (guardians.isEmpty()) continue;
             // Stable order, so each guardian keeps its slot from frame to frame.
@@ -136,16 +137,15 @@ public class GuardianFormation extends BaseEveryFrameCombatPlugin {
 
         for (int slot = 0; slot < guardianCount; slot++) {
             ShipAPI guardian = guardians.get(slot);
-            float slotAngle = normalize(orbitPhase + slot * (360f / guardianCount));
-            Float formationAngle = formationAngles.get(guardian);
-            // A guardian seen for the first time starts a launch; known ones glide towards their (possibly new) slot.
-            if (formationAngle == null) {
-                formationAngle = slotAngle;
+            float slotAngle = slot * (360f / guardianCount);
+            OrbitSlot formation = formationAngles.get(guardian);
+            // The slot is relative to the rotating ring, so the regular orbit never slows down.
+            if (formation == null) {
+                formation = new OrbitSlot(slotAngle);
+                formationAngles.put(guardian, formation);
                 launches.put(guardian, launchFromHangar(core, guardian));
-            } else {
-                formationAngle = moveAngle(formationAngle, slotAngle, REDISTRIBUTE_DEGREES_PER_SECOND * amount);
             }
-            formationAngles.put(guardian, formationAngle);
+            float formationAngle = normalize(orbitPhase + formation.advance(slotAngle, amount));
 
             Launch launch = launches.get(guardian);
             boolean joining = launch != null;
@@ -264,12 +264,31 @@ public class GuardianFormation extends BaseEveryFrameCombatPlugin {
         return angle;
     }
 
-    // Turns "from" towards "to" the short way, by at most maxStep degrees.
-    private static float moveAngle(float from, float to, float maxStep) {
-        float delta = ((to - from + 540f) % 360f) - 180f;
-        if (delta > maxStep) delta = maxStep;
-        if (delta < -maxStep) delta = -maxStep;
-        return normalize(from + delta);
+    // Smoothstep redistribution begins and ends at rest relative to the rotating ring.
+    // Its peak correction rate is bounded independently of the normal orbit speed.
+    static final class OrbitSlot {
+        private float angle, start, target, sweep, age, duration;
+
+        OrbitSlot(float initialAngle) {
+            angle = target = normalize(initialAngle);
+        }
+
+        float advance(float requestedAngle, float amount) {
+            requestedAngle = normalize(requestedAngle);
+            if (Float.compare(requestedAngle, target) != 0) {
+                start = angle;
+                target = requestedAngle;
+                sweep = ((target - start + 540f) % 360f) - 180f;
+                duration = Math.max(MIN_REDISTRIBUTE_TIME,
+                        1.5f * Math.abs(sweep) / REDISTRIBUTE_DEGREES_PER_SECOND);
+                age = 0f;
+            }
+            if (age >= duration) return angle = target;
+            age = Math.min(duration, age + Math.max(0f, amount));
+            float progress = age / duration;
+            float eased = progress * progress * (3f - 2f * progress);
+            return angle = normalize(start + sweep * eased);
+        }
     }
 
     // Do-nothing ship AI given to guardians so the normal fighter AI doesn't fight the formation code.

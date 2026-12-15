@@ -35,4 +35,6 @@ pm_trial_transport_released,SHIP,"Even a holy crusade requires ammunition, provi
 pm_transport_r,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
 pm_transport_r_released,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
 pm_trial_transport_r_released,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
-pm_ludds_reversal,SHIP_SYSTEM,"Sometimes, the righteous path lies in the opposite direction. Ludd demands sacrifice, but not stupidity.",Emergency retreat,Automatically activates after a retreat order and separation of all remaining modules. Emergency thrusters propel the core stern-first toward safety. Cannot be manually activated.,,
+pm_ludds_reversal,SHIP_SYSTEM,"The leadership of the faithful must never be seen retreating. In the event that retreat becomes necessary, appropriate measures are taken to ensure that it is not seen.
+
+All witnesses are posthumously commended for their bravery.",Emergency retreat,Automatically activates after a retreat order and separation of all remaining modules. Emergency thrusters propel the core stern-first toward safety. Cannot be manually activated.,,

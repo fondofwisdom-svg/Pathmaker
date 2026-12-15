@@ -1,6 +1,6 @@
 # Pathmaker
 
-**Public alpha v0.9.39 — by Fondofwisdom**
+**Public alpha v0.9.40 — by Fondofwisdom**
 
 Pathmaker is a modular Luddic Path crusade fortress for Starsector. Six vessels form a single warship, protected by eight orbital shield Guardians. Damaged modules detach and make a final attack; the core can escape stern-first using Ludd's Reversal.
 
