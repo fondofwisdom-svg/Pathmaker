@@ -1,0 +1,113 @@
+## V0.9.38 — forward Breath coverage trial
+- Both attached Breath arcs 200°, centers +75° port and -75° starboard; detached/trial centers -15° port and +15° starboard. No AI or weapon-stat changes.
+- Static clearance FAIL: 61/801 port samples (-25° to -10°) and 58/801 starboard samples (+10.75° to +25°) intersect the core outline. No adjacent module intersections other than core. Retained requested geometry as a gameplay trial, not a clearance-certified release. Native combat verification required.
+- PASS 47 Java sources, 121 headless assertions, clean JAR and bytecode equivalence.
+
+## V0.9.37
+- Updated Breath mount center angles: attached port/starboard to ±90°, detached/trial variants to 0°.
+- Updated engagement personality override: timid->cautious, cautious->steady, default captain->aggressive while Hunters are attached.
+
+## V0.9.36 — mirrored Hunter mounts
+- Both Breath arcs 188 degrees, port -9 to 179, starboard -179 to 9; same released/trial transformations. The 20-degree damaging fan clears adjacent hull polygons at all 1,506 sampled aim angles (0.25-degree increments). Decorative smoke excluded. Recessed muzzle can cross its own Hunter outline locally, up to 35.6 units from the muzzle; complete self-clearance is not claimed. No nozzle relocation or weapon-stat changes.
+- Both missile hardpoints on each Hunter point along its own nose: attached port +90, starboard -90, detached and trial 0 degrees. Mount locations and arcs unchanged.
+- Static assembled sprite overlay visually inspected; native refit and combat not available here. Campaign exhaust deferred at user request.
+- PASS clean compilation of 47 sources, 121 headless regression assertions, bytecode equivalence, static visual alignment and mirrored mount/damage fan checks. No gameplay changes outside the six Hunter hull definitions.
+
+## V0.9.35 — Breath clearance
+- Replace 260-degree arcs with port 137 degrees (26 to 163) and starboard 100 degrees (-125 to -25); matching released/trial rotations.
+- Model 20-degree packet fan plus conservative smoke size, growth, jitter and drift against adjacent collision outlines. 6,650 sampled plume sectors passed. Existing recessed muzzle overlaps own hull at emission; rays must exit without re-entry. Static model cannot certify native visual clipping during motion.
+- No Java, damage, muzzle, or unrelated gameplay changes. Campaign exhaust remains unresolved.
+
+## V0.9.34
+- PASS 47 Java sources compiled; 121 headless assertions (113 previous plus 8 Reversal/personality checks). Clean JAR contains 58 production classes and matches bytecode.
+- PASS static configuration: core logistics/system reference, both 260-degree arcs and released/trial transforms; unchanged weapon damage values, Guardian configuration and original combat engine slots.
+- Geometry diagnostic: port 2,372/10,941 and starboard 2,345/10,941 sampled rays intersect adjacent assembled outlines. This is not a clearance pass; wider arc is intentionally a gameplay test. Native effect, collision and targeting remain unverified.
+- Native system loader, actual system state display, AI engagement, save compatibility, Guardian orbit and retreat require local gameplay. Campaign cargo exhaust remains unresolved; combat engine count preserved.
+
+## V0.9.33 — description-only update
+- PASS clean compilation, 113 headless assertions, existing production JAR bytecode equivalence. Initial dependency classpath lacked Nexerelin; rerun with supplied ExerelinCore.jar passed.
+- PASS static description coverage: four weapon IDs and all 18 hull IDs; weapon fields unchanged except customPrimary; Faithful Flock mechanical text preserved. Other gameplay files byte-identical to V0.9.32.
+- Native codex/refit text display and Guardian formation still require game verification. Ludd’s Reversal and other approved gameplay changes remain pending.
+
+## V0.9.32
+- Clean compilation and all existing headless tests passed; three new Guardian controller registration assertions passed (113 total).
+- Built-in wing data and combat balance unchanged. Native campaign formation and replacement behavior await in-game verification.
+
+## V0.9.31
+- PASS compilation of 44 sources, 110 headless assertions and JAR bytecode equivalence. Native RC10 loader and variant bytecode confirm builtInWings support and variant wing indexing after built-ins. Static scoped diff verified. Refit lock and eight-fighter deployment require native testing.
+
+## V0.9.30
+- Static check: both core hulls changed only WS 110 arc, to 260°. Native firing coverage requires in-game verification. No Java changes.
+
+## V0.9.29
+- Updated WS 100 and WS 101 firing arcs on pm_pathmaker.ship and pm_trial_pathmaker.ship from 120° to 180°.
+- No Java or weapon-stat changes required.
+
+# V0.9.15 — test report (2026-12-14)
+
+PASS: 36 Java production/mission source files compiled against the five supplied dependency JARs with Java 8 target. Only obsolete-target compiler warnings.
+PASS: 33 bug regression assertions plus 12 geometry assertions (45 total). See TEST_OUTPUT.txt for exact assertions.
+PASS: clean production JAR, 48 class files; exact bytecode equivalence to clean compilation; CRC verified. No game libraries or test classes distributed.
+
+Coverage: guardian shield fallback arguments and radius, threshold clamp, Breath starboard IDs, direct armor spending and protection, shield callback multiplier, armor callback suppression and flush, idempotent initialization, Answer shield entry and point-blank contact, same-target breach and second-target collision, surplus HE, EMP scheduling, missing-target Prayer abort, failed-release cleanup helper, routing clearance and obstruction. Duplicate missile scan and unused custom-data report removed by source review.
+
+Limitations: API doubles do not run native combat, collision resolution, shield flux/armor writes, actual EMP arcs, visual effects or audio. Release cleanup test is a helper-level test rather than complete fleet-manager failure injection. Carrier routing tests cover clear/blocked static paths, not dynamic pursuit. Breath shield callback, actual native hit registration, ray fade, armor grid lookup and direct writes still require native verification; direct cell erosion intentionally bypasses native armor rating/neighbor-cell damage resolution while respecting target armor damage taken multiplier. The 600/600/100 DPS figures are nominal budget maxima, not measured engine DPS. Earlier 0.9.12–0.9.14 art/mount changes were not ported without their source; no retreat/rammer changes in this pass. No full game installation used.
+
+Native checks: run Shield/Armor Range, then Breath Range; log lines `[Pathmaker Answer]` report shield demand, room, BREACH/EMP, remaining HE and observed armor/hull loss. `[Pathmaker Breath]` lines report emitted packets, native on-hit callbacks, damage callbacks, shield/hull-side hits, invalid cells, actual armor removed, flux and hull. These are measurements, not automatic certification. Run detachment, guardian and Prayers ranges when validating the other fixes. Return relevant starsector.log lines, especially any exceptions.
+
+## 0.9.16-test-c (current)
+49/49 headless assertions passed; 36 Java sources compiled; 48 production classes packaged and verified. Callback damage positive with projectile damage zero removes armor; four high armor tests use callback 0.01 and projectile 100. Native Onslaught test remains pending. Mount and seam issues intentionally deferred. See TEST_OUTPUT.txt.
+
+## 0.9.16-native-flame (current)
+PASS: 32 bug regression assertions and 12 geometry assertions; all 36 sources compiled; 46 production classes packaged and bytecode verified. Restored V0.9.11 native damage replay, original projectile and listener installation; direct erosion tests are retired because that code was removed. Verified assembly-trial target setup does not reduce armor or hull damage taken. Native replay tests verify batching and multiplier cleanup, not actual armor loss. Assembly trial still holds shields off; use a separate shield test for flux. Original per-frame listener installation restored intentionally. Previous Breath diagnostic hooks removed with rollback; Answer diagnostics retained. Native combat and art/mount/seam work remain outstanding.
+
+## V0.9.17 (current)
+User reported V0.9.16 native flame works against Onslaught. Native shield and Answer tests remain open.
+PASS: all 36 Java sources compile; 44/44 existing assertions pass; production JAR is byte-for-byte equivalent to clean compiled classes. No gameplay Java changes.
+PASS: static asset validation on all 18 hull definitions, including 146 non-module weapon anchors and 41 exhaust positions. 20 Hunter released/trial slot transformations, five released/trial geometry pairs, both core retreat variants and six cannon recoil canvas sizes verified. Simple valid collision polygons and original collision-radius enclosure checked.
+PASS: assembled six-part art has zero duplicate alpha ownership; visible RGBA pixels match V0.9.16 at rounded attachment positions. Ship stats, Java, mission code/config, weapon damage and variant files unchanged. Breath art and muzzle offset adjusted together (38 to 30); arcs unchanged.
+Seam reconstruction uses pre-cut sprites, not original uncut master: returned carrier-side Hunter fragments and cargo shoulder strips to core; removed duplicate assault/core overlap. Padded core width by 32 with pivot shifted 16, preserving world coordinates. Rebuilt core/affected-module collision outlines from corrected alpha silhouettes, simplified and repaired self-intersections. Conventional slots retained at their established artwork positions; Prayers mirrored; Hunter exhaust moved to rear edge. Guardian artwork unmodified.
+Limitations: no engine rendering, dynamic aim, shader/layer order, native module transform, native collision or retreat visual verification. Static checks do not establish correct in-game damage or appearance. Muzzle origin changes can affect the point of emission; verify in native assembly trial. Existing conventional housing anchor on the Hunter cap is retained and overlaps the hidden Breath pivot intentionally; the visible nozzle tip lies at the rim.
+
+## V0.9.18 — annotated seam correction
+All 44 Java regression assertions passed; 36 sources compiled, clean JAR verified. Static geometry tests passed for 18 hull definitions, 146 weapon anchors, 41 exhaust positions, all released/trial pairs, retreat textures and six recoil frames. Actual pixel ownership matches the traced annotated seam reference, all 180261 nontransparent pixels are assigned once, visible resting and recoil assemblies match V0.9.17, all weapon configuration files and Java sources are unchanged. User's V0.9.16 flame armor test remains the latest native verification; revised seam rendering and dynamic detachment require native testing.
+
+## V0.9.19 — emergency propulsion (current)
+PASS: 39 Java production/mission files compile; 74/74 regression assertions (32 previous bug, 12 geometry, 30 new retreat). Real RC10 slot cloning/computePosition/computeMidArcAngle, native aim tracker midpoint data, independent slot copies, full reversal and rollback transactions with headless weapon adapters, beam-refresh call, empty cover alignment, and bounds replacement checked. Clean JAR has 52 production class files and is byte-for-byte equivalent to clean compilation.
+PASS: all 18 hull configs, 146 mount anchors, 41 configured exhaust anchors, all five release/trial pairs; annotated ownership and six recoil assemblies identical to 0.9.18; every weapon configuration byte-identical. Six scripted emergency exhaust origins checked against actual physical artwork and rotated texture. All 16 surviving core weapon anchors remain on exposed and reversed artwork (disabled Answer excluded). Exposed-core outlines contain the hardware and stay within existing collision radius. 1735 protruding shoulder pixels removed only in fully exposed art; assembled core art is unchanged. All other gameplay Java/config, missions, sprites and audio files are unchanged.
+LIMITATION: the supplied obfuscated engine JAR cannot instantiate a complete Ship class in the available OpenJDK 21 headless environment (illegal obfuscated method name; retry with `-noverify` reaches missing `com.fs.graphics.LayeredRenderable`). Native slot and aim-tracker data classes can be tested, but native weapon field access/aim updates, actual texture rendering, combat collision, retreat AI and audio require the real engine. Do not claim in-game pass. The version-specific mount preflight/rollback safely preserves normal retreat if binding fails.
+
+
+## V0.9.20 — cargo/retreat propulsion (current)
+PASS: 39 sources compiled, 89 assertions (74 previous + 15 propulsion). Production controller tests use real MutableStat and simulated cargo entities: two banks, damaged nozzles, flameout, detachment, no stacking, modifier removal. Actual emergency activation fallback tested with unavailable settings; still orders retreat and applies +98 speed/+61 acceleration and existing other modifiers. Reversed engine-effect method tested after simulated success: native engines suppressed and six scripted exhaust origins emitted. Disabled Answer excluded from preflight. Clean package: 52 production classes.
+PASS: static sprite/anchor/bounds, annotated seam ownership, recoil and retreat artwork tests. Compared exact V0.9.19 archive: only EmergencyRetreat.java, RetreatMounts.java and Martyrdom.java changed under src/data/graphics/sounds; all approved art and native Breath retained. One initial legacy visual test used V0.9.18 as a baseline for a check that requires byte-identical Java, so it correctly rejected the already-approved V0.9.19 WeaponHousings change. Reran the static geometry check without that incompatible legacy baseline, and exact source/asset comparison against V0.9.19; all intended checks pass.
+LIMITATION: Native mount binding failure in V0.9.19 is not diagnosed without a game log. New fallback guarantees boosted ordinary retreat, not reverse exhaust; successful reversal path must be verified in game. Headless tests do not instantiate native combat ship or render textures. See TEST_OUTPUT.txt.
+
+
+## V0.9.21 — Reflection-free emergency retreat
+- V0.9.20 native log confirmed the script security manager rejects java.lang.reflect.Field during live mount rebinding. Removed RetreatMounts and its obsolete reflection tests. Hull, native weapon slots, fitted housings and collision geometry remain in the original coordinate system.
+- Bare core retains native retreat flag and uses public ship movement commands: turn nose away from own exit (player negative Y, enemy positive Y), brake while misaligned, then accelerate backwards. Suppress original engines and emit six front-bank particle trails only while reverse thrust is commanded. The original retreat music lifecycle is unchanged.
+- Existing emergency bonuses retained (+98 speed, +61 acceleration, +41 deceleration, +11 turn rate, +16 turn acceleration). Actual backward speed, steering authority over native retreat AI, exit completion and audio/rendering require native testing.
+- Each healthy attached cargo bank adds +25 speed, +13.75 acceleration, +3 deceleration, +1 turn rate, +2 turn acceleration, scaled by operational engine fraction. Remove all contributions on detachment.
+- No weapon damage, ship data, approved sprites, sound assets or unrelated gameplay changes. Updated retreat mission instructions only.
+- Headless: 64 assertions (32 bug, 12 geometry, 20 propulsion); 38 source files compiled; 47 production classes; clean JAR. Removed obsolete reflection transaction tests rather than counting them as passes. All static visual, seam and nozzle checks passed. Native game execution not available here.
+
+## V0.9.22 — Boundary handoff
+- 77 headless assertions (32 bug, 12 geometry, 33 propulsion); 38 sources compiled, 47 production classes packaged. Static visual, annotated seam and retreat checks passed.
+- Latest V0.9.21 user report: reverse movement and visuals work, but core oscillates at boundary. Log confirms velocity approximately -170 Y. RC10 manager checks a 500-unit outside-map margin. The first direct native-method approach was abandoned because the supplied development JARs lack com.fs.graphics.LayeredRenderable, a native Ship dependency. Final approach uses public ShipAPI location and retreat state, and leaves native accounting intact.
+- New headless assertions cover edge envelope, direction, outward motion, dead/hulk/retreat state, pursuit goals and handoff coordinates; they do not execute the actual native boundary manager. Native completion and Guardian formation in Retreat Trial remain unverified.
+
+## V0.9.23 — Initial ship balance
+V0.9.22 successful retreat and existing weapons, mounts, Guardian formation/replacement confirmed by user. New build: 39 Java source files compiled; 81/81 headless assertions (32 bugs, 12 geometry, 4 Guardian flux, 33 propulsion); 48 production classes, clean JAR equivalence. All 18 hull size/stat rows and shield types verified. All other CSV fields, hull geometry, variants, missions, weapons, art, sounds and unrelated production source files unchanged. Static sprite, mount/exhaust anchor, annotated seam, recoil checks pass. Native hard flux dissipation uses a built-in fighter hullmod and standard hard flux fraction; headless tests prove modifier configuration/idempotence, not engine flux behavior or actual refit UI. Existing shield upkeep remains. Core is the actual parent ship, so cruiser class applies even when assembled. Existing released ship creation does not transfer hull/armor damage; no change in this build. Shield prohibition via hullmods deferred. See TEST_OUTPUT.txt.
+
+## V0.9.24
+40 sources compiled, 94 headless assertions passed (32 bug, 12 geometry, 4 Guardian, 33 propulsion, 13 ReleasedDamage). Clean JAR: 50 production classes. Damage-transfer tests cover absolute hull loss, armor deficits, rotated and resized grids, engine restoration and source preservation. Timed trial compiled but native mission timing and combat behavior are not exercised by the headless tests. See TEST_OUTPUT.txt.
+
+## V0.9.25
+User confirmed prior hull/armor transfer in-game. New weapon repair and manual retreat damage setup require native verification. Headless results: see TEST_OUTPUT.txt.
+
+## V0.9.26
+44 production/mission sources compile against supplied game libraries and Nexerelin 0.12.3c. All 100 existing combat assertions and 10 recruitment arithmetic assertions pass. Static campaign check verifies all 18 hull definitions, assigned hullmods, core base logistics, start metadata, standard weapon-slot references and Guardian wings. Visual, annotated seam and byte-for-byte preservation checks pass. Clean JAR contains 55 production classes. Actual OP computation, native hullmod effects/incompatibility, commission and start flow, logistics aggregation and time-based campaign recruitment require in-game testing. Historical version-specific comparison scripts are superseded for this update by check_campaign.py.
+
+## V0.9.27
+PASS: 44 production/mission sources compiled against supplied game and Nexerelin libraries; full existing Java regression suite rerun; 55 production classes packaged with exact bytecode equivalence. PASS scoped hotfix data checks (all 18 ship rows, Breath text only, standard groups and missile slot assignments, unchanged other source/assets), static visual alignment. See TEST_OUTPUT.txt. Initial strict text comparison caught newline normalization; restored baseline line endings and reran successfully. No Java gameplay changes. Native V0.9.26 crash stack shows String.format in CargoTooltipFactory; raw percent removal is a targeted candidate fix. Native HUD highlight, actual OP costs and fresh-start UI must be verified in Starsector. No vanilla weapon cost CSV supplied. No changes to prior saves are guaranteed.

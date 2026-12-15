@@ -1,7 +1,7 @@
 {
   "displayName": "Standard",
   "fluxCapacitors": 0,
-  "fluxVents": 30,
+  "fluxVents": 20,
   "hullId": "pm_pathmaker",
   "hullMods": [],
   "permaMods": [],
@@ -27,6 +27,45 @@
         "WS 055": "pm_ludds_stare",
         "WS 056": "pm_ludds_stare"
       }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 100": "mark9",
+        "WS 110": "mark9"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 101": "hellbore",
+        "WS 103": "heavymauler"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 102": "heavyac"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 104": "harpoonpod",
+        "WS 106": "harpoonpod",
+        "WS 107": "sabotpod"
+      }
+    },
+    {
+      "autofire": false,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 105": "pilum"
+      }
     }
   ],
   "modules": [
@@ -46,8 +85,5 @@
       "WS 004": "pm_transport_r_Standard"
     }
   ],
-  "wings": [
-    "broadsword_wing",
-    "broadsword_wing"
-  ]
+  "wings": []
 }

@@ -214,7 +214,7 @@ final class Pursuit implements ShipAIPlugin {
                 return;
             }
         }
-        if (!charging && directPath && gap < RAM_CHARGE_DISTANCE && Math.abs(aimError) <= 2f && isOutsideRoutingField()) {
+        if (!charging && directPath && gap < RAM_CHARGE_DISTANCE && Math.abs(aimError) <= 2f && (isOutsideRoutingField() || clearApproachTo(target.getLocation()))) {
             charging = true;
             releasedShip.useSystem();
             engine.addFloatingText(releasedShip.getLocation(), "BURN DRIVE", 24, Color.ORANGE, releasedShip, 1, 1);
@@ -241,7 +241,8 @@ final class Pursuit implements ShipAIPlugin {
         Vector2f goal = target.getLocation();
         float angleFromTargetRear = Geometry.angleDelta(target.getFacing() + 180, Geometry.angleTo(target.getLocation(), releasedShip.getLocation()));
         if (!cargo && Math.abs(angleFromTargetRear) < 65) rearCommitted = true;
-        if (!cargo && !rearCommitted) goal = flankApproachPoint();
+        boolean targetNearCarrier = carrier.isAlive() && Geometry.distance(carrier.getLocation(), target.getLocation()) < routingRadius();
+        if (!cargo && !rearCommitted && !targetNearCarrier) goal = flankApproachPoint();
         goal = avoidCarrier(goal);
         float bearing = Geometry.angleTo(releasedShip.getLocation(), goal);
         float headingError = Geometry.angleDelta(releasedShip.getFacing(), bearing);
@@ -368,7 +369,7 @@ final class Pursuit implements ShipAIPlugin {
     }
 
     // Returns the goal unchanged if the straight path misses the core, otherwise a waypoint that circles around it.
-    // Note: an enemy sitting inside the routing circle can't be reached; the ship keeps circling.
+    // For nearby enemies, allow an approach when the individual carrier pieces are clear.
     private Vector2f avoidCarrier(Vector2f goal) {
         if (!carrier.isAlive()) return goal;
         Vector2f carrierCenter = carrier.getLocation();
@@ -386,6 +387,7 @@ final class Pursuit implements ShipAIPlugin {
                 : 0;
         float closestApproach = Geometry.distance(carrierCenter, new Vector2f(position.x + closestFraction * pathX, position.y + closestFraction * pathY));
         if (distanceFromCenter >= radius && closestApproach >= radius) return goal;
+        if (Geometry.distance(carrierCenter, goal) < radius && clearApproachTo(goal)) return goal;
         // Deep inside the circle: head straight out first.
         if (distanceFromCenter < radius - 15f) return Geometry.offset(carrierCenter, bearingFromCenter, radius + 110f);
         // Otherwise step 45 degrees (70 when nearly lined up) around the circle towards the goal's side.
@@ -393,6 +395,29 @@ final class Pursuit implements ShipAIPlugin {
         float detourStep = turnToGoal >= 0 ? 45f : -45f;
         if (Math.abs(turnToGoal) < 20f) detourStep = turnToGoal >= 0 ? 70f : -70f;
         return Geometry.offset(carrierCenter, bearingFromCenter + detourStep, radius + 125f);
+    }
+
+    private boolean clearApproachTo(Vector2f goal) {
+        Vector2f start = releasedShip.getLocation();
+        float dx = goal.x - start.x, dy = goal.y - start.y;
+        float lengthSquared = dx * dx + dy * dy;
+        if (lengthSquared <= 0) return true;
+        if (target != null && goal == target.getLocation()) {
+            float distance = (float)Math.sqrt(lengthSquared);
+            float contactRadius = target.getCollisionRadius() + releasedShip.getCollisionRadius() + (cargo ? CARGO_TRIGGER_DISTANCE : 0f);
+            float approachFraction = Math.max(0f, 1f - contactRadius / distance);
+            dx *= approachFraction;
+            dy *= approachFraction;
+            lengthSquared = dx * dx + dy * dy;
+            if (lengthSquared <= 0) return isClearOfCarrier();
+        }
+        for (ShipAPI piece : carrierPieces()) {
+            Vector2f center = piece.getLocation();
+            float fraction = Math.max(0f, Math.min(1f, ((center.x-start.x)*dx + (center.y-start.y)*dy)/lengthSquared));
+            float clearance = extent(piece) + extent(releasedShip) + 25f;
+            if (Geometry.distance(center, new Vector2f(start.x+fraction*dx, start.y+fraction*dy)) < clearance) return false;
+        }
+        return true;
     }
 
     // Cancels any velocity towards a carrier piece that is close or would be close within about 0.35 s.

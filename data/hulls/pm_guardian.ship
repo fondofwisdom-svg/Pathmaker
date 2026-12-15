@@ -83,6 +83,9 @@
     }
   ],
   "height": 24,
+  "builtInMods": [
+    "pm_guardian_flux"
+  ],
   "hullId": "pm_guardian",
   "hullName": "Ludd's Grace Guardian",
   "hullSize": "FIGHTER",

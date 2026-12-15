@@ -45,9 +45,15 @@ public class BreathAI implements AutofireAIPlugin {
                 && Math.abs(Geometry.aimError(weapon.getCurrAngle(), Geometry.angleTo(weapon.getLocation(), target.getLocation()))) <= AIM_TOLERANCE
                 && !ownerShip.getFluxTracker().isOverloadedOrVenting()
                 && !ownerShip.isHoldFire();
-        if (shouldFire && PathmakerIds.STARBOARD_HULL.equals(ownerShip.getHullSpec().getHullId())) {
+        if (shouldFire && isStarboardBreathHull(ownerShip.getHullSpec().getHullId())) {
             weapon.setForceFireOneFrame(true);
         }
+    }
+
+    static boolean isStarboardBreathHull(String hullId) {
+        return PathmakerIds.STARBOARD_HULL.equals(hullId)
+                || (PathmakerIds.STARBOARD_HULL + PathmakerIds.RELEASED_SUFFIX).equals(hullId)
+                || "pm_trial_starboard_released".equals(hullId);
     }
 
     // Returns the nearest valid enemy, with fighters only chosen when no ship is in reach.

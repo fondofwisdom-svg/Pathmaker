@@ -155,8 +155,11 @@ public class PrayerLauncher implements EveryFrameWeaponEffectPlugin {
             if (!isValidTarget(engine, ship.getOwner(), target)) {
                 target = findNearestTarget(engine, ship.getOwner(), launcher.getLocation(), TARGET_RANGE);
             }
-            // Note: with no target here nothing launches, yet the empty-rack frames show and a full cycle still starts.
-            if (target != null) launch(engine, launcher, ship, launchFacing);
+            if (target == null || !launch(engine, launcher, ship, launchFacing)) {
+                animationTime = -1;
+                showFrame(launcher, CLOSED_FRAME, false);
+                return;
+            }
             launchedThisCycle = true;
             cooldownRemaining = cycle;
         }
@@ -175,17 +178,18 @@ public class PrayerLauncher implements EveryFrameWeaponEffectPlugin {
     }
 
     // Spawns a 0-damage Prayer missile (PrayerImpact does the effects) and gives it PrayerGuidance.
-    private void launch(CombatEngineAPI engine, WeaponAPI launcher, ShipAPI ship, float launchFacing) {
+    private boolean launch(CombatEngineAPI engine, WeaponAPI launcher, ShipAPI ship, float launchFacing) {
         Vector2f launchLocation = Geometry.offset(launcher.getLocation(), launchFacing, LAUNCH_OFFSET);
         CombatEntityAPI shot = engine.spawnProjectile(ship, launcher, PathmakerIds.PRAYERS_WEAPON, launchLocation, launchFacing,
                 new Vector2f(ship.getVelocity()));
-        if (!(shot instanceof MissileAPI)) return;
+        if (!(shot instanceof MissileAPI)) return false;
         MissileAPI missile = (MissileAPI) shot;
         missile.setDamageAmount(0);
         missile.setMaxFlightTime(MISSILE_FLIGHT_TIME);
         missile.setMaxRange(MISSILE_RANGE);
         missile.setMissileAI(new PrayerGuidance(missile, target));
         Global.getSoundPlayer().playSound("pilum_lrm_fire", 1f, .75f, launchLocation, ship.getVelocity());
+        return true;
     }
 
     // Swaps the sprite to a door frame (prayer_0_N full, prayer_1_N empty) if it changed.

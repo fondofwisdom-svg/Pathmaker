@@ -1,3 +1,9 @@
 name,id,tier,rarity,tech/manufacturer,tags,uiTags,base value,unlocked,hidden,hiddenEverywhere,cost_frigate,cost_dest,cost_cruiser,cost_capital,script,desc,short,sModDesc,sprite
 Sacrificial Architecture,pm_martyrdom,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.martyrdom.Martyrdom,Damaged modules separate and pursue enemies.,,,graphics/hullmods/detach_always.png
 Integrated Weapon Housings,pm_weapon_housings,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.housings.WeaponHousings,Integrated weapon appearance and recoil.,,,graphics/hullmods/detach_always.png
+Guardian Flux Recovery,pm_guardian_flux,0,0,Luddic Path,,,0,TRUE,TRUE,TRUE,0,0,0,0,pathmaker.guardians.GuardianFlux,Allows normal hard flux dissipation with shields raised.,,,graphics/hullmods/detach_always.png
+The Faithful Flock,pm_faithful_flock,0,0,Luddic Path,,,0,FALSE,FALSE,FALSE,0,0,0,0,pathmaker.campaign.FaithfulFlock,"With Luddic Path reputation of +50 or more, recruits 1 crew per day in populated systems, 3 in Church or player colony systems, and 5 in Path colony systems. Does not stack and respects fleet crew capacity.
+
+Wherever the Pathmaker travels, the faithful gather to offer provisions, prayers, and their lives in service of the crusade.
+
+Recruitment officers have yet to encounter a shortage of enthusiasm.",,,graphics/hullmods/detach_always.png

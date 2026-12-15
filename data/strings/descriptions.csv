@@ -1,0 +1,38 @@
+id,type,text1,text2,text3,text4,notes
+pm_ludds_answer,WEAPON,Many questions have been raised concerning the righteousness of the Pathmaker's crusade. Ludd has all the answers he needs. One.,,,,
+pm_ludds_stare,WEAPON,"No demon, however small or swift, escapes the watchful gaze of Ludd. Those that approach the faithful are turned away by his disapproving stare.",,,,
+pm_ludds_prayers,WEAPON,The prayers of the faithful grow louder as martyrdom draws near. Even the machines of the unbelievers cannot help but tremble before their devotion.,,,,
+pm_ludds_breath,WEAPON,"Beneath the false protections of technology lies the fragile creation of man. The breath of Ludd strips away these pretenses, leaving the unbeliever exposed to judgment.",,,,
+pm_pathmaker,SHIP,"Constructed through the donations, labor, and sacrifice of the faithful, the Pathmaker represents an extraordinary convergence of religious devotion and industrial ingenuity.
+
+Six vessels bound together in common purpose, the fortress carries its own provisions, congregation, and instruments of judgment. Should one section fall, its crew may undertake a final act of devotion, ensuring that their sacrifice serves the greater crusade.
+
+The Pathmaker is sustained by faith, fuel, and an alarmingly generous supply of volunteers.
+
+Where there is no righteous path, one must be made.",,,,
+pm_trial_pathmaker,SHIP,"Constructed through the donations, labor, and sacrifice of the faithful, the Pathmaker represents an extraordinary convergence of religious devotion and industrial ingenuity.
+
+Six vessels bound together in common purpose, the fortress carries its own provisions, congregation, and instruments of judgment. Should one section fall, its crew may undertake a final act of devotion, ensuring that their sacrifice serves the greater crusade.
+
+The Pathmaker is sustained by faith, fuel, and an alarmingly generous supply of volunteers.
+
+Where there is no righteous path, one must be made.",,,,
+pm_guardian,SHIP,"The use of autonomous machines remains a contentious subject among the faithful. The engineers of the Pathmaker insist that the Guardians are merely instruments of divine protection.
+
+Whether their sacrifice constitutes martyrdom remains a matter of theological debate.",,,,
+pm_assault,SHIP,The shortest path to salvation is often a straight line. Particularly when several thousand tons of armored conviction stand behind it.,,,,
+pm_assault_released,SHIP,The shortest path to salvation is often a straight line. Particularly when several thousand tons of armored conviction stand behind it.,,,,
+pm_trial_assault_released,SHIP,The shortest path to salvation is often a straight line. Particularly when several thousand tons of armored conviction stand behind it.,,,,
+pm_port,SHIP,The faithful need not outrun death. They need only ensure that it reaches the unbelievers first.,,,,
+pm_port_released,SHIP,The faithful need not outrun death. They need only ensure that it reaches the unbelievers first.,,,,
+pm_trial_port_released,SHIP,The faithful need not outrun death. They need only ensure that it reaches the unbelievers first.,,,,
+pm_starboard,SHIP,The faithful need not outrun death. They need only ensure that it reaches the unbelievers first.,,,,
+pm_starboard_released,SHIP,The faithful need not outrun death. They need only ensure that it reaches the unbelievers first.,,,,
+pm_trial_starboard_released,SHIP,The faithful need not outrun death. They need only ensure that it reaches the unbelievers first.,,,,
+pm_transport,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
+pm_transport_released,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
+pm_trial_transport_released,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
+pm_transport_r,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
+pm_transport_r_released,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
+pm_trial_transport_r_released,SHIP,"Even a holy crusade requires ammunition, provisions, and spare parts. Faith may move mountains, but it has proven remarkably inefficient at moving freight.",,,,
+pm_ludds_reversal,SHIP_SYSTEM,"Sometimes, the righteous path lies in the opposite direction. Ludd demands sacrifice, but not stupidity.",Emergency retreat,Automatically activates after a retreat order and separation of all remaining modules. Emergency thrusters propel the core stern-first toward safety. Cannot be manually activated.,,

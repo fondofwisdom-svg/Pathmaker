@@ -73,8 +73,5 @@
       "WS 004": "pm_transport_r_MountTest"
     }
   ],
-  "wings": [
-    "pm_guardian_wing",
-    "pm_guardian_wing"
-  ]
+  "wings": []
 }

@@ -1,0 +1,12 @@
+# Local tools and build products
+*.class
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.jar
+!jars/pathmaker.jar

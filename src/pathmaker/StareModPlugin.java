@@ -10,6 +10,14 @@ import pathmaker.weapons.stare.StareAI;
 
 // Mod plugin named in mod_info.json ("modPlugin"); BaseModPlugin hooks are game callbacks we override as needed.
 public class StareModPlugin extends BaseModPlugin {
+    @Override public void onGameLoad(boolean newGame) {
+        if (newGame) pathmaker.nex.PathmakerStart.finish();
+        com.fs.starfarer.api.campaign.SectorAPI sector = com.fs.starfarer.api.Global.getSector();
+        if (!sector.hasScript(pathmaker.campaign.FlockRecruitment.class)) {
+            sector.addScript(new pathmaker.campaign.FlockRecruitment());
+        }
+    }
+
     // Game asks which autofire AI each weapon uses; we supply ours for Breath and Stare, null means "use default".
     // PluginPick pairs the AI with a PickPriority; MOD_SPECIFIC outranks general picks from other mods.
     @Override

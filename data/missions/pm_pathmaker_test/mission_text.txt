@@ -1,1 +1,0 @@
-The Pathmaker enters its first combat trial. Test its handling, module attachment, firing arcs and ordinary module losses. Sacrifice and reverse retreat are not implemented in this build.

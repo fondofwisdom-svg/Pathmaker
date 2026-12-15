@@ -1,0 +1,15 @@
+{
+  "starts": [
+    {
+      "id": "pm_pathmaker_start",
+      "name": "The Pathmaker",
+      "difficulty": "Hard",
+      "desc": "Command a Luddic Path crusade fortress with its skeleton crew and a Path commission.",
+      "className": "pathmaker.nex.PathmakerStart",
+      "factionId": "luddic_path",
+      "requiredModId": "pathmaker_prototype",
+      "randomSector": 0,
+      "configStartingResources": false
+    }
+  ]
+}

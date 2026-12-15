@@ -1,12 +1,18 @@
 {
   "id": "pathmaker_prototype",
   "name": "Pathmaker - Modular Prototype",
-  "author": "Pathmaker project",
-  "version": "0.9.11",
-  "description": "Eight orbital shield guardians with unfolding green arcs, improved rammer and attached cargo propulsion. Quiet laser audio, continuous Breath roar, and scripted thruster audio. Symmetrical configurable ballistic and missile mounts. Integrated custom weapon housings.",
+  "author": "Fondofwisdom",
+  "version": "0.9.38",
+  "description": "A modular Luddic Path crusade fortress with orbital shield Guardians, custom weapons, sacrificial modules, emergency retreat and a Nexerelin custom start. Public alpha.",
   "gameVersion": "0.98.5a-RC10",
   "jars": [
     "jars/pathmaker.jar"
   ],
-  "modPlugin": "pathmaker.StareModPlugin"
+  "modPlugin": "pathmaker.StareModPlugin",
+  "dependencies": [
+    {
+      "id": "nexerelin",
+      "name": "Nexerelin"
+    }
+  ]
 }

@@ -1,1 +1,0 @@
-Order the Pathmaker to retreat to test release of all surviving modules. Normal 30% detachment remains enabled. Core uses standard retreat in this build.

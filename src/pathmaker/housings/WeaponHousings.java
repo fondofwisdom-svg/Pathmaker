@@ -6,7 +6,6 @@ import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.CombatEngineAPI;
 import com.fs.starfarer.api.combat.CombatEngineLayers;
 import com.fs.starfarer.api.combat.DamagingProjectileAPI;
-import com.fs.starfarer.api.combat.MissileAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ViewportAPI;
 import com.fs.starfarer.api.combat.WeaponAPI;
@@ -326,7 +325,7 @@ public class WeaponHousings extends BaseHullMod {
             loadSprite(TRANSPARENT_SPRITE);
             Map<String, WeaponAPI> weaponsBySlotId = new HashMap<>();
             for (WeaponAPI weapon : ship.getAllWeapons()) {
-                if (isConventionalSlot(weapon.getSlot())) weaponsBySlotId.put(weapon.getSlot().getId(), weapon);
+                if (weapon.getShip() == ship && isConventionalSlot(weapon.getSlot())) weaponsBySlotId.put(weapon.getSlot().getId(), weapon);
             }
             for (WeaponSlotAPI slot : ship.getHullSpec().getAllWeaponSlotsCopy()) {
                 if (!isConventionalSlot(slot)) continue;
@@ -361,7 +360,7 @@ public class WeaponHousings extends BaseHullMod {
         }
 
         // Returns this ship's housed weapons that have a projectile on the field not seen before.
-        // Note: getProjectiles() already includes missiles, so the missile loop finds nothing new.
+        // getProjectiles() includes missiles.
         private Set<WeaponAPI> findWeaponsWithNewProjectiles() {
             Set<WeaponAPI> weaponsThatFired = Collections.newSetFromMap(new IdentityHashMap<>());
             Iterator<DamagingProjectileAPI> iterator = seenProjectiles.iterator();
@@ -371,16 +370,13 @@ public class WeaponHousings extends BaseHullMod {
             for (DamagingProjectileAPI projectile : engine.getProjectiles()) {
                 if (mountsByWeapon.containsKey(projectile.getWeapon()) && seenProjectiles.add(projectile)) weaponsThatFired.add(projectile.getWeapon());
             }
-            for (MissileAPI missile : engine.getMissiles()) {
-                if (mountsByWeapon.containsKey(missile.getWeapon()) && seenProjectiles.add(missile)) weaponsThatFired.add(missile.getWeapon());
-            }
             return weaponsThatFired;
         }
 
         // Called by the engine to draw on this plugin's layer; housings are hidden while the ship is phased.
         @Override
         public void render(CombatEngineLayers layer, ViewportAPI viewport) {
-            if (isExpired() || ship.isPhased()) return;
+            if (isExpired() || ship.isPhased() || ship.isDoNotRender()) return;
             for (Mount mount : mounts) mount.render(ship);
         }
     }

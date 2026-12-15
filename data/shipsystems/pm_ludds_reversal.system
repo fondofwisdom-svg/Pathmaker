@@ -1,0 +1,7 @@
+{
+  "id": "pm_ludds_reversal",
+  "type": "STAT_MOD",
+  "aiType": "CUSTOM",
+  "aiScript": "pathmaker.martyrdom.ReversalAI",
+  "statsScript": "pathmaker.martyrdom.ReversalSystem"
+}

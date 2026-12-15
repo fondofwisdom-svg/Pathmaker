@@ -19,17 +19,17 @@ import com.fs.starfarer.api.input.InputEventAPI;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
 import java.util.Random;
 import org.lwjgl.util.vector.Vector2f;
 import pathmaker.Geometry;
-import pathmaker.PathmakerShips;
 
 // Ludd's Answer shell (OnFireEffectPlugin named in pm_ludds_answer_shot.proj): swaps the real projectile for a simulated flight.
 public class LuddsAnswer implements OnFireEffectPlugin {
     private static final Color GOLD = new Color(255, 157, 45, 255);
     private static final Color WHITE = new Color(255, 240, 180, 255);
-    private static final String REPORT_KEY = "pm_penetration_report";
     private static final float FALLBACK_DAMAGE = 5000;
     private static final float FALLBACK_RANGE = 1800;
     private static final float SHELL_SPEED = 450;
@@ -38,21 +38,24 @@ public class LuddsAnswer implements OnFireEffectPlugin {
     private static final float TRAIL_INTERVAL = .012f;
     private static final float HULL_PENETRATION_DEPTH = 8;
 
+    public static void enableDiagnostics(CombatEngineAPI engine) {
+        engine.getCustomData().put("pm_answer_range_diagnostics", true);
+    }
+
+    private static boolean diagnosticsEnabled(CombatEngineAPI engine) {
+        return Boolean.TRUE.equals(engine.getCustomData().get("pm_answer_range_diagnostics"));
+    }
+
     // Makes the real projectile harmless, starts a Flight and the barrel recoil.
     @Override
     public void onFire(DamagingProjectileAPI projectile, WeaponAPI weapon, CombatEngineAPI engine) {
         projectile.setCollisionClass(CollisionClass.NONE);
         float damage = projectile.getDamageAmount();
         if (damage <= 0) damage = FALLBACK_DAMAGE;
-        report(engine, "Hammer launched: custom collision active");
-        engine.addPlugin(new Flight(engine, projectile, weapon, damage));
+        engine.addPlugin(new Flight(engine, projectile, weapon, damage, Global.getSettings().getSprite("graphics/weapons/pathmaker/flaming_hammer.png")));
         CannonRecoil.start(engine, weapon);
     }
 
-    // Debug message into engine custom data (a per-battle map). Note: nothing reads "pm_penetration_report".
-    private static void report(CombatEngineAPI engine, String message) {
-        engine.getCustomData().put(REPORT_KEY, message);
-    }
 
     // Flux the shield takes: damage x 1.5 times shield efficiency and the target's shield damage-taken stats.
     private static float shieldFlux(ShipAPI target, ShipAPI source, float damage) {
@@ -96,9 +99,9 @@ public class LuddsAnswer implements OnFireEffectPlugin {
         float distanceTravelled;
         float trailClock;
         boolean finished = false;
-        ShipAPI breachedShip;
+        final Set<ShipAPI> breachedShields = Collections.newSetFromMap(new IdentityHashMap<ShipAPI, Boolean>());
 
-        Flight(CombatEngineAPI engine, DamagingProjectileAPI nativeShot, WeaponAPI weapon, float damage) {
+        Flight(CombatEngineAPI engine, DamagingProjectileAPI nativeShot, WeaponAPI weapon, float damage, SpriteAPI hammerSprite) {
             this.engine = engine;
             this.nativeShot = nativeShot;
             source = nativeShot.getSource();
@@ -107,7 +110,7 @@ public class LuddsAnswer implements OnFireEffectPlugin {
             remainingDamage = damage;
             maxRange = weapon == null ? FALLBACK_RANGE : weapon.getRange();
             shellVelocity = Geometry.offset(new Vector2f(), flightAngle, SHELL_SPEED);
-            hammerSprite = Global.getSettings().getSprite("graphics/weapons/pathmaker/flaming_hammer.png");
+            this.hammerSprite = hammerSprite;
         }
 
         @Override
@@ -134,8 +137,7 @@ public class LuddsAnswer implements OnFireEffectPlugin {
             try {
                 advanceShell(amount);
             } catch (RuntimeException ex) {
-                report(engine, "Custom collision error: " + ex);
-                ex.printStackTrace();
+                Global.getLogger(LuddsAnswer.class).error("Custom collision error", ex);
                 finish();
             }
         }
@@ -149,12 +151,14 @@ public class LuddsAnswer implements OnFireEffectPlugin {
             }
             Vector2f nextLocation = Geometry.offset(shellLocation, flightAngle, step);
             Contact contact = findFirstContact(shellLocation, nextLocation);
-            if (contact != null) {
+            while (contact != null) {
                 if (!contact.onShield) {
                     hitHull(contact);
                     return;
                 }
-                if (!hitShield(contact, nextLocation)) return;
+                if (!hitShield(contact)) return;
+                shellLocation = contact.point;
+                contact = findFirstContact(shellLocation, nextLocation);
             }
             shellLocation = nextLocation;
             distanceTravelled += step;
@@ -164,46 +168,37 @@ public class LuddsAnswer implements OnFireEffectPlugin {
                 spawnTrail(engine, shellLocation, flightAngle, shellVelocity);
             }
             if (distanceTravelled >= maxRange) {
-                if (breachedShip != null) {
-                    report(engine, String.format(Locale.US, "Overload | %.0f HE remaining | trajectory missed hull", remainingDamage));
-                }
                 finish();
             }
         }
 
         // Adds the damage as hard flux; returns true if the shield broke and the shell flies on, else 20 EMP arcs follow.
-        private boolean hitShield(Contact contact, Vector2f nextLocation) {
+        private boolean hitShield(Contact contact) {
             ShipAPI target = contact.ship;
             float fluxDemand = shieldFlux(target, source, remainingDamage);
             float fluxRoom = Math.max(0, target.getMaxFlux() - target.getCurrFlux());
             float excessFraction = fluxDemand > 0 ? Math.max(0, (fluxDemand - fluxRoom) / fluxDemand) : 0;
             target.getFluxTracker().increaseFlux(Math.min(fluxDemand, fluxRoom), true);
             engine.addHitParticle(contact.point, new Vector2f(), 140, 1, .35f, GOLD);
-            if (fluxDemand > fluxRoom) return breakShield(contact, nextLocation, fluxDemand, fluxRoom, excessFraction);
-            report(engine, String.format(Locale.US, "Shield held | %.0f hard flux | 20 EMP arcs", fluxDemand));
+            if (diagnosticsEnabled(engine)) Global.getLogger(LuddsAnswer.class).info("[Pathmaker Answer] shield target=" + target.getId()
+                    + " demand=" + fluxDemand + " room=" + fluxRoom + " outcome=" + (fluxDemand > fluxRoom ? "BREACH" : "EMP"));
+            if (fluxDemand > fluxRoom) return breakShield(contact, excessFraction);
             spawnEmpArcs(engine, target, source, contact.point);
             finish();
             return false;
         }
 
         // Overloads the target, keeps the leftover damage share and checks the rest of the step for its hull.
-        private boolean breakShield(Contact contact, Vector2f nextLocation, float fluxDemand, float fluxRoom, float excessFraction) {
+        private boolean breakShield(Contact contact, float excessFraction) {
             ShipAPI target = contact.ship;
             if (!target.getFluxTracker().isOverloaded()) target.getFluxTracker().beginOverloadWithTotalBaseDuration(OVERLOAD_DURATION);
             target.getShield().toggleOff();
             remainingDamage *= excessFraction;
-            breachedShip = target;
-            report(engine, String.format(Locale.US, "Overload | demand %.0f | room %.0f | surplus %.0f HE", fluxDemand, fluxRoom, remainingDamage));
-            shellLocation = contact.point;
-            Contact hullContact = findFirstContact(shellLocation, nextLocation);
-            if (hullContact != null && !hullContact.onShield) {
-                hitHull(hullContact);
-                return false;
-            }
+            breachedShields.add(target);
             return true;
         }
 
-        // Nearest shield or hull crossing on from -> to. Note: after a breach only the breached ship counts.
+        // Nearest shield or hull crossing, excluding only previously breached shields.
         private Contact findFirstContact(Vector2f from, Vector2f to) {
             Contact closest = null;
             for (ShipAPI ship : engine.getShips()) {
@@ -212,9 +207,8 @@ public class LuddsAnswer implements OnFireEffectPlugin {
                     continue;
                 }
                 if (source != null && ship.getOwner() == source.getOwner()) continue;
-                if (breachedShip != null && ship != breachedShip) continue;
                 Vector2f hullPoint = ship.isPointInBounds(from) ? new Vector2f(from) : hullIntersection(ship, from, to);
-                Vector2f shieldPoint = breachedShip == null ? shieldIntersection(ship, from, to) : null;
+                Vector2f shieldPoint = !breachedShields.contains(ship) ? shieldIntersection(ship, from, to) : null;
                 if (hullPoint != null) {
                     Contact contact = new Contact(ship, hullPoint, false, from);
                     if (closest == null || contact.distanceSquared < closest.distanceSquared) closest = contact;
@@ -235,12 +229,12 @@ public class LuddsAnswer implements OnFireEffectPlugin {
                 damagePoint = Geometry.offset(contact.point, Geometry.angleTo(contact.point, target.getLocation()), HULL_PENETRATION_DEPTH);
             }
             if (!target.isPointInBounds(damagePoint)) damagePoint = new Vector2f(target.getLocation());
-            float hullBefore = target.getHitpoints();
-            float armorBefore = PathmakerShips.totalArmor(target);
+            float hullBefore = diagnosticsEnabled(engine) ? target.getHitpoints() : 0f;
+            float armorBefore = diagnosticsEnabled(engine) ? pathmaker.PathmakerShips.totalArmor(target) : 0f;
             engine.applyDamage(target, damagePoint, remainingDamage, DamageType.HIGH_EXPLOSIVE, 0, true, false, source);
-            report(engine, String.format(Locale.US, "%s %.0f HE | hull -%.0f | armor -%.0f",
-                    breachedShip != null ? "Penetrated" : "Direct hit", remainingDamage,
-                    hullBefore - target.getHitpoints(), armorBefore - PathmakerShips.totalArmor(target)));
+            if (diagnosticsEnabled(engine)) Global.getLogger(LuddsAnswer.class).info("[Pathmaker Answer] hull target=" + target.getId()
+                    + " remainingHE=" + remainingDamage + " hullLoss=" + (hullBefore-target.getHitpoints())
+                    + " armorLoss=" + (armorBefore-pathmaker.PathmakerShips.totalArmor(target)));
             engine.addHitParticle(contact.point, new Vector2f(), 200, 1, .45f, GOLD);
             finish();
         }
@@ -260,7 +254,7 @@ public class LuddsAnswer implements OnFireEffectPlugin {
         engine.addSmoothParticle(trailLocation, Geometry.offset(jetVelocity, flightAngle + 180, 100), 48, .65f, .40f, GOLD);
     }
 
-    // Line-circle intersection with the shield. Note: a shell starting inside the circle ignores the shield.
+    // Active shield contact, including a shell starting inside its protected sector.
     private static Vector2f shieldIntersection(ShipAPI ship, Vector2f from, Vector2f to) {
         ShieldAPI shield = ship.getShield();
         if (shield == null || shield.isOff() || ship.getFluxTracker().isOverloadedOrVenting()) return null;
@@ -274,6 +268,7 @@ public class LuddsAnswer implements OnFireEffectPlugin {
         float quadraticB = 2 * (relativeX * dx + relativeY * dy);
         float quadraticC = relativeX * relativeX + relativeY * relativeY - shield.getRadius() * shield.getRadius();
         float discriminant = quadraticB * quadraticB - 4 * quadraticA * quadraticC;
+        if (quadraticC <= 0 && shield.isWithinArc(from)) return new Vector2f(from);
         if (discriminant < 0 || quadraticC < 0) return null;
         float entryFraction = (-quadraticB - (float) Math.sqrt(discriminant)) / (2 * quadraticA);
         if (entryFraction < 0 || entryFraction > 1) return null;

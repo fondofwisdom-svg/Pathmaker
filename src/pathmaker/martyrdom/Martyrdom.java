@@ -36,11 +36,13 @@ import org.lwjgl.util.vector.Vector2f;
 import pathmaker.Geometry;
 import pathmaker.PathmakerIds;
 import pathmaker.PathmakerShips;
+import pathmaker.guardians.GuardianFormation;
 
 // "Sacrificial Architecture" hull mod on the Pathmaker core: damaged modules break off and become suicide ships.
 // The game makes one shared instance of a hull mod class for all ships, so per-battle state lives in Controller.
 public class Martyrdom extends BaseHullMod {
     public static final String KEY = "pm_martyrdom_controller";
+    public static final String DAMAGE_TEST_KEY = "pm_detachment_damage_test";
     // Modifier id for the damage reduction a module gets while it detaches.
     public static final String PROTECT = "pm_release_protection";
     static final float RELEASE_HULL_LEVEL = .30f;
@@ -57,6 +59,7 @@ public class Martyrdom extends BaseHullMod {
             Controller controller = new Controller();
             engine.getCustomData().put(KEY, controller);
             engine.addPlugin(controller);
+            GuardianFormation.install(engine);
         }
     }
 
@@ -91,13 +94,13 @@ public class Martyrdom extends BaseHullMod {
         boolean spent = false;
 
         // Called before each hull hit; returning true cancels it. Clamps the first hit to 30% hull, then blocks only lethal hits.
-        // Note: a module already below 30% hull is set UP to 30% on its first hull hit.
+        // Never restore hull that was already lost.
         @Override
         public boolean notifyAboutToTakeHullDamage(Object param, ShipAPI ship, Vector2f point, float damageAmount) {
             if (spent) return false;
             if (releasePending) return damageAmount >= ship.getHitpoints();
             if (ship.getHitpoints() - damageAmount <= ship.getMaxHitpoints() * RELEASE_HULL_LEVEL) {
-                ship.setHitpoints(ship.getMaxHitpoints() * RELEASE_HULL_LEVEL);
+                ship.setHitpoints(Math.min(ship.getHitpoints(), ship.getMaxHitpoints() * RELEASE_HULL_LEVEL));
                 releasePending = true;
                 return true;
             }
@@ -119,9 +122,16 @@ public class Martyrdom extends BaseHullMod {
         private static final float RETREAT_RELEASE_DELAY = .12f;
         private static final float RELEASE_FLUX_FRACTION = .25f;
         private static final String CARGO_PROPULSION_ID = "pm_cargo_propulsion";
-        private static final float CARGO_SPEED_BONUS = 3f;
-        private static final float CARGO_ACCELERATION_BONUS = 2f;
+        // One healthy attached cargo bank contributes 25% of its released hull's baseline
+        // propulsion (100 speed, 55 acceleration). Never use temporary pursuit boosts.
+        private static final float CARGO_SPEED_BONUS = 25f;
+        private static final float CARGO_ACCELERATION_BONUS = 13.75f;
+        private static final float CARGO_DECELERATION_BONUS = 3f;
+        private static final float CARGO_TURN_RATE_BONUS = 1f;
+        private static final float CARGO_TURN_ACCELERATION_BONUS = 2f;
+        private final Map<ShipAPI, Float> cargoContributions = new IdentityHashMap<>();
 
+        private final EngagementPersonality engagement = new EngagementPersonality();
         private final List<Pursuit> releasedModules = new ArrayList<>();
         // IdentityHashMap compares ships with ==, the safe choice for game objects as keys.
         private final Map<ShipAPI, ModuleState> moduleStates = new IdentityHashMap<>();
@@ -134,11 +144,19 @@ public class Martyrdom extends BaseHullMod {
         public void advance(float amount, List<InputEventAPI> events) {
             CombatEngineAPI engine = Global.getCombatEngine();
             if (engine == null) return;
+            if (engine.isPaused() && !engine.isCombatOver()) return;
+            for (Iterator<Map.Entry<ShipAPI, EmergencyRetreat>> iterator = emergencyRetreats.entrySet().iterator(); iterator.hasNext(); ) {
+                Map.Entry<ShipAPI, EmergencyRetreat> entry = iterator.next();
+                if (!engine.isEntityInPlay(entry.getKey())) {
+                    entry.getValue().reportDeparture();
+                    retreatCommitted.remove(entry.getKey());
+                    iterator.remove();
+                }
+            }
             if (engine.isCombatOver()) {
                 stopRetreatAudio(engine);
                 return;
             }
-            if (engine.isPaused()) return;
 
             detonateDestroyedReleasedModules(engine);
             // Copy the list: releasing a module spawns a ship while we loop.
@@ -169,6 +187,7 @@ public class Martyrdom extends BaseHullMod {
         private void advanceCore(CombatEngineAPI engine, ShipAPI core, float amount) {
             if (isRetreatOrdered(engine, core)) retreatCommitted.add(core);
             boolean retreating = retreatCommitted.contains(core);
+            engagement.update(core, retreating);
             // Owner is the side: 0 player, 1 enemy, 100 neutral.
             if (retreating && core.getOwner() == PathmakerIds.PLAYER_OWNER && !engine.getCustomData().containsKey(RETREAT_AUDIO_KEY)) {
                 try {
@@ -182,7 +201,9 @@ public class Martyrdom extends BaseHullMod {
                 if (PathmakerShips.isDetachableModule(module) && module.isAlive()) advanceModule(engine, core, module, retreating, amount);
             }
             updateCargoPropulsion(engine, core);
-            if (retreating && !hasAttachedModule(core)) {
+            boolean bareCore = !hasAttachedModule(core);
+            if (!hasLiveAssaultModule(engine, core)) CoreArtwork.expose(core, bareCore);
+            if (retreating && bareCore) {
                 EmergencyRetreat emergencyRetreat = emergencyRetreats.get(core);
                 if (emergencyRetreat == null) {
                     emergencyRetreat = new EmergencyRetreat();
@@ -233,7 +254,7 @@ public class Martyrdom extends BaseHullMod {
             try {
                 releasedModules.add(release(engine, core, module, state));
             } catch (RuntimeException ex) {
-                // Note: if this fails after spawnFleetMember, the spawned ship keeps the default AI and its damage protection.
+                // The replacement is cleaned up by release() if setup fails.
                 System.err.println("Pathmaker module release failed: " + ex);
                 ex.printStackTrace();
                 state.threshold.spent = true;
@@ -290,8 +311,31 @@ public class Martyrdom extends BaseHullMod {
                             module.getLocation(), core.getVelocity(), .15f, .25f);
                 }
             }
-            core.getMutableStats().getMaxSpeed().modifyFlat(CARGO_PROPULSION_ID, CARGO_SPEED_BONUS * propulsionContribution);
-            core.getMutableStats().getAcceleration().modifyFlat(CARGO_PROPULSION_ID, CARGO_ACCELERATION_BONUS * propulsionContribution);
+            Float previousContribution = cargoContributions.get(core);
+            if (previousContribution == null || Float.compare(previousContribution, propulsionContribution) != 0) {
+                applyCargoContribution(core.getMutableStats(), propulsionContribution);
+                cargoContributions.put(core, propulsionContribution);
+                Global.getLogger(Martyrdom.class).info("[Pathmaker Propulsion] cargo contribution=" + propulsionContribution
+                        + "; speed=" + core.getMutableStats().getMaxSpeed().getModifiedValue()
+                        + "; acceleration=" + core.getMutableStats().getAcceleration().getModifiedValue());
+            }
+        }
+
+        static void applyCargoContribution(MutableShipStatsAPI stats, float contribution) {
+            contribution = Math.max(0f, Math.min(2f, contribution));
+            if (contribution == 0f) {
+                stats.getMaxSpeed().unmodify(CARGO_PROPULSION_ID);
+                stats.getAcceleration().unmodify(CARGO_PROPULSION_ID);
+                stats.getDeceleration().unmodify(CARGO_PROPULSION_ID);
+                stats.getMaxTurnRate().unmodify(CARGO_PROPULSION_ID);
+                stats.getTurnAcceleration().unmodify(CARGO_PROPULSION_ID);
+            } else {
+                stats.getMaxSpeed().modifyFlat(CARGO_PROPULSION_ID, CARGO_SPEED_BONUS * contribution);
+                stats.getAcceleration().modifyFlat(CARGO_PROPULSION_ID, CARGO_ACCELERATION_BONUS * contribution);
+                stats.getDeceleration().modifyFlat(CARGO_PROPULSION_ID, CARGO_DECELERATION_BONUS * contribution);
+                stats.getMaxTurnRate().modifyFlat(CARGO_PROPULSION_ID, CARGO_TURN_RATE_BONUS * contribution);
+                stats.getTurnAcceleration().modifyFlat(CARGO_PROPULSION_ID, CARGO_TURN_ACCELERATION_BONUS * contribution);
+            }
         }
 
         // Plays the retreat music once per battle; the key is set first so a failure is never retried.
@@ -376,34 +420,48 @@ public class Martyrdom extends BaseHullMod {
         }
 
         ShipAPI releasedShip = spawnReleasedShip(engine, core, attachedModule, hullId, releaseLocation, releaseFacing);
-        releasedShip.getLocation().set(releaseLocation);
-        releasedShip.setFacing(releaseFacing);
-        releasedShip.setCurrentCR(RELEASED_CR);
-        releasedShip.setCRAtDeployment(RELEASED_CR);
-        releasedShip.setInvalidTransferCommandTarget(true);
-        releasedShip.setHulkChanceOverride(0f);
-        releasedShip.setExplosionScale(.35f);
-        releasedShip.setOwner(core.getOwner());
-        releasedShip.setAlly(core.isAlly());
-        releasedShip.setHoldFire(false);
-        copyWeaponState(releasedShip, attachedWeaponsBySlot);
-        // Cap at 95% so the new ship does not start overloaded.
-        releasedShip.getFluxTracker().setCurrFlux(Math.min(releasedShip.getMaxFlux() * .95f, attachedModule.getFluxTracker().getCurrFlux()));
-        setReleaseProtection(releasedShip, true);
+        try {
+            releasedShip.getLocation().set(releaseLocation);
+            releasedShip.setFacing(releaseFacing);
+            releasedShip.setCurrentCR(RELEASED_CR);
+            releasedShip.setCRAtDeployment(RELEASED_CR);
+            releasedShip.setInvalidTransferCommandTarget(true);
+            releasedShip.setHulkChanceOverride(0f);
+            releasedShip.setExplosionScale(.35f);
+            releasedShip.setOwner(core.getOwner());
+            releasedShip.setAlly(core.isAlly());
+            releasedShip.setHoldFire(false);
+            ReleasedDamage.transfer(attachedModule, releasedShip);
+            copyWeaponState(releasedShip, attachedWeaponsBySlot);
+            if (engine.getCustomData().containsKey(DAMAGE_TEST_KEY)) {
+                ReleasedDamage.logTransfer(attachedModule, releasedShip);
+            }
+            // Cap at 95% so the new ship does not start overloaded.
+            releasedShip.getFluxTracker().setCurrFlux(Math.min(releasedShip.getMaxFlux() * .95f, attachedModule.getFluxTracker().getCurrFlux()));
+            setReleaseProtection(releasedShip, true);
 
-        removeAttachedModule(engine, attachedModule, state);
-        if (hullId.equals(PathmakerIds.ASSAULT_HULL)) disableCannon(core);
 
-        float releaseAngle = Geometry.distance(core.getLocation(), releaseLocation) > 1f
-                ? Geometry.angleTo(core.getLocation(), releaseLocation)
-                : core.getFacing();
-        Pursuit pursuit = new Pursuit(releasedShip, core, hullId, releaseAngle);
-        // No collisions while it separates, so it can pass through the core.
-        releasedShip.setCollisionClass(CollisionClass.NONE);
-        pursuit.pushAway();
-        releasedShip.setShipAI(pursuit);
-        engine.addFloatingText(releasedShip.getLocation(), "RELEASED", 20, Color.ORANGE, releasedShip, 1, 1);
-        return pursuit;
+            float releaseAngle = Geometry.distance(core.getLocation(), releaseLocation) > 1f
+                    ? Geometry.angleTo(core.getLocation(), releaseLocation)
+                    : core.getFacing();
+            Pursuit pursuit = new Pursuit(releasedShip, core, hullId, releaseAngle);
+            // No collisions while it separates, so it can pass through the core.
+            releasedShip.setCollisionClass(CollisionClass.NONE);
+            pursuit.pushAway();
+            releasedShip.setShipAI(pursuit);
+            engine.addFloatingText(releasedShip.getLocation(), "RELEASED", 20, Color.ORANGE, releasedShip, 1, 1);
+            removeAttachedModule(engine, attachedModule, state);
+            if (hullId.equals(PathmakerIds.ASSAULT_HULL)) disableCannon(core);
+            return pursuit;
+        } catch (RuntimeException failure) {
+            cleanupFailedRelease(engine, releasedShip);
+            throw failure;
+        }
+    }
+
+    static void cleanupFailedRelease(CombatEngineAPI engine, ShipAPI releasedShip) {
+        try { setReleaseProtection(releasedShip, false); }
+        finally { engine.removeEntity(releasedShip); }
     }
 
     // Side modules turn outwards on release; angles run counter-clockwise, so +90 is left (port).
@@ -445,17 +503,17 @@ public class Martyrdom extends BaseHullMod {
         return releasedShip;
     }
 
-    // Copies ammo, cooldown, aim, damage and disabled state to the same weapon in the same slot.
-    private static void copyWeaponState(ShipAPI releasedShip, Map<String, WeaponAPI> attachedWeaponsBySlot) {
+    // Preserve ammunition, cooldown and aim; release restores weapon health.
+    static void copyWeaponState(ShipAPI releasedShip, Map<String, WeaponAPI> attachedWeaponsBySlot) {
         for (WeaponAPI weapon : releasedShip.getAllWeapons()) {
+            weapon.repair();
+            weapon.setCurrHealth(weapon.getMaxHealth());
             if (weapon.getSlot() == null) continue;
             WeaponAPI attachedWeapon = attachedWeaponsBySlot.get(weapon.getSlot().getId());
             if (attachedWeapon == null || !attachedWeapon.getId().equals(weapon.getId())) continue;
             if (weapon.usesAmmo()) weapon.setAmmo(Math.min(weapon.getMaxAmmo(), attachedWeapon.getAmmo()));
             weapon.setRemainingCooldownTo(attachedWeapon.getCooldownRemaining());
             weapon.setCurrAngle(attachedWeapon.getCurrAngle());
-            weapon.setCurrHealth(Math.min(weapon.getCurrHealth(), attachedWeapon.getCurrHealth()));
-            if (attachedWeapon.isDisabled()) weapon.disable(attachedWeapon.isPermanentlyDisabled());
         }
     }
 

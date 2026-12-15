@@ -23,9 +23,18 @@ import java.util.Set;
 import org.lwjgl.util.vector.Vector2f;
 import pathmaker.PathmakerIds;
 
-// Combat plugin that holds guardian fighters in a shield ring around each Pathmaker; mission-only, added by
-// pm_guardian_test and pm_mount_test via api.addPlugin. The engine calls advance() once per combat frame.
+// Combat plugin that holds Guardian fighters in a shield ring around each Pathmaker.
+// Installed once per battle by the core hullmod, in campaign and missions alike.
 public class GuardianFormation extends BaseEveryFrameCombatPlugin {
+    private static final String CONTROLLER_KEY = "pm_guardian_formation_controller";
+
+    public static void install(CombatEngineAPI engine) {
+        if (engine == null || engine.getCustomData().containsKey(CONTROLLER_KEY)) return;
+        GuardianFormation formation = new GuardianFormation();
+        engine.getCustomData().put(CONTROLLER_KEY, formation);
+        engine.addPlugin(formation);
+    }
+
     private static final String WING_ID = "pm_guardian_wing";
     // Key in the ship's custom data (a per-ship map mods can store values in) marking a shield already set up.
     private static final String CONFIGURED_KEY = "pm_guardian_configured";
@@ -213,7 +222,7 @@ public class GuardianFormation extends BaseEveryFrameCombatPlugin {
     // Gives the guardian an idle AI and a shield arc centred on the core; the shield is off while launching or overloaded and unfolds over UNFOLD_TIME when it comes back.
     private void configureGuardianShield(ShipAPI guardian, float facing, float radius, boolean joining, float amount) {
         if (!(guardian.getShipAI() instanceof GuardianAI)) guardian.setShipAI(new GuardianAI());
-        if (guardian.getShield() == null) guardian.setShield(ShieldType.OMNI, SHIELD_ARC, SHIELD_RADIUS, 0.6f);
+        if (guardian.getShield() == null) guardian.setShield(ShieldType.OMNI, 0.6f, 0.75f, SHIELD_ARC);
         ShieldAPI shield = guardian.getShield();
         if (shield == null) return;
 
