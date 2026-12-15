@@ -21,6 +21,14 @@ Known limitations: extreme inward Breath angles can intersect the core outline; 
 
 Source is in `src/`; the compiled mod JAR is in `jars/`. See [TESTING.md](TESTING.md), [AGENTS.md](AGENTS.md), and [CHANGELOG.md](CHANGELOG.md). No proprietary game or Nexerelin libraries are distributed here.
 
+Support the Developer
+
+The mod is free, but if you enjoy my work and would like to support future development, consider buying me a coffee!
+
+https://ko-fi.com/fondofwisdom
+
+Support will always be optional, and the mods will remain freely available.
+
 ## Permissions
 
 Use, modify, share and build upon the original code and assets for any purpose. Credit to Fondofwisdom is appreciated, not required. Third-party material remains subject to its own terms. See [LICENSE.txt](LICENSE.txt).
