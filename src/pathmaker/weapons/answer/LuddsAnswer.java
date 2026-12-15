@@ -255,7 +255,7 @@ public class LuddsAnswer implements OnFireEffectPlugin {
     }
 
     // Active shield contact, including a shell starting inside its protected sector.
-    private static Vector2f shieldIntersection(ShipAPI ship, Vector2f from, Vector2f to) {
+    static Vector2f shieldIntersection(ShipAPI ship, Vector2f from, Vector2f to) {
         ShieldAPI shield = ship.getShield();
         if (shield == null || shield.isOff() || ship.getFluxTracker().isOverloadedOrVenting()) return null;
         Vector2f shieldCenter = shield.getLocation();
@@ -277,7 +277,7 @@ public class LuddsAnswer implements OnFireEffectPlugin {
     }
 
     // First crossing of from -> to with any segment of the ship's hull outline.
-    private static Vector2f hullIntersection(ShipAPI ship, Vector2f from, Vector2f to) {
+    static Vector2f hullIntersection(ShipAPI ship, Vector2f from, Vector2f to) {
         BoundsAPI bounds = ship.getExactBounds();
         if (bounds == null) return ship.checkCollisionVsRay(from, to);
         bounds.update(ship.getLocation(), ship.getFacing());

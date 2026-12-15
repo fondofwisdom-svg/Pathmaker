@@ -15,7 +15,6 @@ import pathmaker.PathmakerIds;
 public class BreathAI implements AutofireAIPlugin {
     private static final float AIM_TOLERANCE = 5f;
     private static final float ARC_TOLERANCE = 0.5f;
-    private static final float FIGHTER_SCORE_PENALTY = 10000;
 
     private final WeaponAPI weapon;
     private ShipAPI target;
@@ -56,13 +55,13 @@ public class BreathAI implements AutofireAIPlugin {
                 || "pm_trial_starboard_released".equals(hullId);
     }
 
-    // Returns the nearest valid enemy, with fighters only chosen when no ship is in reach.
+    // Returns the nearest valid enemy warship.
     private ShipAPI findBestTarget(CombatEngineAPI engine) {
         ShipAPI bestTarget = null;
         float bestScore = Float.MAX_VALUE;
         for (ShipAPI candidate : engine.getShips()) {
             if (!isValidTarget(engine, candidate)) continue;
-            float score = distanceTo(candidate) + (candidate.isFighter() ? FIGHTER_SCORE_PENALTY : 0);
+            float score = distanceTo(candidate);
             if (score < bestScore) {
                 bestScore = score;
                 bestTarget = candidate;
@@ -78,6 +77,7 @@ public class BreathAI implements AutofireAIPlugin {
                 && candidate.getOwner() != PathmakerIds.NEUTRAL_OWNER
                 && candidate.isAlive()
                 && !candidate.isHulk()
+                && !candidate.isFighter()
                 && !candidate.isPhased()
                 && candidate.isTargetable()
                 && engine.isEntityInPlay(candidate)

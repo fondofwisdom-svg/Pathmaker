@@ -1,3 +1,7 @@
+## V0.9.39 — targeting patch
+- Ludd's Breath no longer deliberately targets fighters; incidental damage remains unchanged.
+- Ludd's Answer uses a dedicated autofire controller checking actual forward hull/shield intersections, including stations and modules. Manual fire and weapon stats unchanged.
+
 ## V0.9.38 — forward Breath coverage trial
 - Both attached Breath arcs 200°, centers +75° port and -75° starboard; detached/trial centers -15° port and +15° starboard. No AI or weapon-stat changes.
 - Static clearance FAIL: 61/801 port samples (-25° to -10°) and 58/801 starboard samples (+10.75° to +25°) intersect the core outline. No adjacent module intersections other than core. Retained requested geometry as a gameplay trial, not a clearance-certified release. Native combat verification required.
