@@ -1,3 +1,9 @@
+## V0.9.41 — Guardian defense and loadout
+- Guardian flux capacity 600 → 800 and dissipation 50 → 65; shield efficiency, formation and replacement rate unchanged.
+- Standard Pathmaker rear large ballistic slot WS 110 now carries a Devastator Cannon; existing saved loadouts are not intentionally migrated.
+- Recess core exhaust origins 3 units and cargo exhaust origins 4 units into the existing nozzle artwork; idle and thrust behavior unchanged.
+- No AI, hull IDs or campaign script changes.
+
 ## V0.9.40 — refinement and polish
 - Lock the core's Guardian wings to native Regroup mode (the isolated experiment was confirmed in-game); retain automatic orbital shields and native replacements. Smooth slot redistribution with a bounded 45-degree/second correction relative to the unchanged 10-degree/second orbit.
 - Detached player modules are flagged as allies on both the spawned fleet member and combat ship; retain their original combat owner and autonomous pursuit AI.

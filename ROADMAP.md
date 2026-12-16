@@ -1,6 +1,6 @@
 # Roadmap
 
-Public alpha v0.9.40: feature freeze pending community feedback.
+Public alpha v0.9.41: feature freeze pending community feedback.
 
 - Prioritize reproducible crashes, compatibility, AI engagement and balance.
 - Check Breath clearance and potential self-damage in native combat.

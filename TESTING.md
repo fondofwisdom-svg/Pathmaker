@@ -24,3 +24,6 @@ Use a fresh Nexerelin Pathmaker start and normal combat/refit simulation. Check 
 ### V0.9.40 checks
 
 Verify the core has zero-flux boost when otherwise eligible and Guardians orbit with Regroup locked. Destroy a Guardian and observe the redistribution and replacement. Confirm player-side released modules are blue, autonomous and still hostile to enemy ships; check normal post-battle resolution. Observe idle cargo exhaust, gradual thrust changes, and damaged engine scaling. Verify the Faithful Flock and Sacrificial Architecture built-in tooltips and absence from ordinary hullmod selection. Test Rammer travel and charge with Burn Drive, and Stare against missile-heavy enemies.
+
+### V0.9.41 checks
+Verify Guardian flux stats, starting rear Devastator, exhaust alignment in combat (including detached cargo), and loading an existing campaign. Existing ships may need the rear weapon refitted manually.

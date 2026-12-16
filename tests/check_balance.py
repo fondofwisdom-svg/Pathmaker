@@ -10,7 +10,7 @@ expected = {
     'assault': ('DESTROYER', 8000, 2000, 4000, 200, 100),
     'transport': ('DESTROYER', 6000, 1000, 3000, 150, 80),
     'transport_r': ('DESTROYER', 6000, 1000, 3000, 150, 80),
-    'guardian': ('FIGHTER', 500, 300, 600, 50, 0),
+    'guardian': ('FIGHTER', 500, 300, 800, 65, 0),
 }
 fields = ('hitpoints', 'armor rating', 'max flux', 'flux dissipation', 'ordnance points')
 with (ROOT/'data/hulls/ship_data.csv').open(newline='') as f:
