@@ -128,33 +128,33 @@
       "contrailSize": 44,
       "length": 44,
       "location": [
-        -105.22,
+        -102.22,
         8.81
       ],
       "style": "LOW_TECH",
-      "width": 22
+      "width": 18.7
     },
     {
       "angle": 180,
       "contrailSize": 44,
       "length": 44,
       "location": [
-        -105.22,
+        -102.22,
         -38.48
       ],
       "style": "LOW_TECH",
-      "width": 22
+      "width": 18.7
     },
     {
       "angle": 180,
       "contrailSize": 44,
       "length": 44,
       "location": [
-        -105.22,
+        -102.22,
         -85.78
       ],
       "style": "LOW_TECH",
-      "width": 22
+      "width": 18.7
     }
   ],
   "height": 270,

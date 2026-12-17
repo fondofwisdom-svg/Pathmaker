@@ -553,33 +553,33 @@
       "contrailSize": 24,
       "length": 24,
       "location": [
-        -211.14,
+        -208.14,
         18.06
       ],
       "style": "LOW_TECH",
-      "width": 12
+      "width": 10.2
     },
     {
       "angle": 180,
       "contrailSize": 24,
       "length": 24,
       "location": [
-        -211.14,
+        -208.14,
         0.0
       ],
       "style": "LOW_TECH",
-      "width": 12
+      "width": 10.2
     },
     {
       "angle": 180,
       "contrailSize": 24,
       "length": 24,
       "location": [
-        -211.14,
+        -208.14,
         -18.06
       ],
       "style": "LOW_TECH",
-      "width": 12
+      "width": 10.2
     }
   ],
   "builtInMods": [

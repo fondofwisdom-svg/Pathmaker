@@ -49,6 +49,13 @@ public class Martyrdom extends BaseHullMod {
     private static final float PROTECTION_DAMAGE_MULT = .1f;
     private static final float RELEASED_CR = .7f;
 
+    @Override
+    public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
+        if (hullSize != ShipAPI.HullSize.CRUISER) return;
+        stats.getSensorProfile().modifyFlat(id, 150f - stats.getSensorProfile().getBaseValue());
+        stats.getSensorStrength().modifyFlat(id, 150f - stats.getSensorStrength().getBaseValue());
+    }
+
     // Called every frame for each ship with this hull mod (amount = seconds since last frame).
     // Adds one Controller per battle; engine custom data is a map that lasts for the battle.
     @Override

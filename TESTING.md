@@ -27,3 +27,6 @@ Verify the core has zero-flux boost when otherwise eligible and Guardians orbit 
 
 ### V0.9.41 checks
 Verify Guardian flux stats, starting rear Devastator, exhaust alignment in combat (including detached cargo), and loading an existing campaign. Existing ships may need the rear weapon refitted manually.
+
+### V0.9.42 public alpha
+Back up an existing save and load outside combat. Verify sensor stats, attached module hover, stationary cannon targets, Stare firing through friendly hulls and shields without damage or knockback, Breath nozzle and engine alignment. Check detached cargo exhaust. No native game run performed here.

@@ -1,6 +1,6 @@
 # Pathmaker
 
-**Public alpha v0.9.41 — by Fondofwisdom**
+**Public alpha v0.9.42 — by Fondofwisdom**
 
 Pathmaker is a modular Luddic Path crusade fortress for Starsector. Six vessels form a single warship, protected by eight orbital shield Guardians. Damaged modules detach and make a final attack; the core can escape stern-first using Ludd's Reversal.
 
@@ -9,13 +9,13 @@ Pathmaker is a modular Luddic Path crusade fortress for Starsector. Six vessels 
 - Starsector 0.98.5a-RC10
 - Nexerelin 0.12.3c (required)
 
-Download the playable ZIP from GitHub Releases, extract the mod folder into Starsector's `mods` directory, and enable Pathmaker and Nexerelin in the launcher. Select **The Pathmaker** custom start in Nexerelin. A fresh campaign is recommended for alpha testing.
+Download the playable ZIP from GitHub Releases, extract the mod folder into Starsector's `mods` directory, and enable Pathmaker and Nexerelin in the launcher. Select **The Pathmaker** custom start in Nexerelin. Back up existing campaigns before updating; a restart is not expected to be necessary for this patch.
 
 ## Alpha testing
 
 Feedback on combat balance, AI engagement, Guardian formation, module detachment, retreat, campaign logistics and compatibility is welcome. Include reproduction steps, game/mod versions, relevant screenshots and crash logs (remove private information).
 
-Known limitations: extreme inward Breath angles can intersect the core outline; self-damage has not been independently ruled out. Campaign cargo exhaust is cosmetic and deferred. Headless tests do not replace native gameplay verification.
+Known limitations: extreme inward Breath angles can intersect the core outline; self-damage has not been independently ruled out. Combat exhaust alignment still needs refinement; sensor values currently display as a flat bonus. Both are deferred to the next patch. Headless tests do not replace native gameplay verification.
 
 ## Development
 

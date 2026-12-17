@@ -1,3 +1,11 @@
+## V0.9.42 — combat and sensor fixes
+- Core sensor strength and profile increased to 150 via flat modifiers; cruiser class retained.
+- Remove hull-only HUD tag from five attached modules.
+- Answer shell follows the actual weapon angle checked by targeting AI.
+- Stare uses native RAY_FIGHTER collision for friendly pass-through trial.
+- Extend Breath nozzle and muzzle offsets four pixels; recess core/cargo exhaust another three units and narrow width 15%.
+- User reports Stare lasers fixed in campaign testing. Other native checks remain incomplete; exhaust alignment still needs refinement. No fighter bay changes.
+
 ## V0.9.41 — Guardian defense and loadout
 - Guardian flux capacity 600 → 800 and dissipation 50 → 65; shield efficiency, formation and replacement rate unchanged.
 - Standard Pathmaker rear large ballistic slot WS 110 now carries a Devastator Cannon; existing saved loadouts are not intentionally migrated.

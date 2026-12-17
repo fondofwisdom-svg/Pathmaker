@@ -3,7 +3,7 @@
   "id": "pm_ludds_stare",
   "type": "ENERGY",
   "size": "SMALL",
-  "collisionClass": "RAY",
+  "collisionClass": "RAY_FIGHTER",
   "collisionClassByFighter": "RAY_FIGHTER",
   "turretSprite": "graphics/weapons/pm_stare_blank.png",
   "hardpointSprite": "graphics/weapons/pm_stare_blank.png",

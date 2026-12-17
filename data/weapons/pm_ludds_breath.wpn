@@ -5,14 +5,14 @@
   "turretSprite": "graphics/weapons/pathmaker/breath_nozzle.png",
   "hardpointSprite": "graphics/weapons/pathmaker/breath_nozzle.png",
   "turretOffsets": [
-    30,
+    34,
     0
   ],
   "turretAngleOffsets": [
     0
   ],
   "hardpointOffsets": [
-    30,
+    34,
     0
   ],
   "hardpointAngleOffsets": [

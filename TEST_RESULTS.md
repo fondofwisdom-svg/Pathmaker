@@ -1,3 +1,6 @@
+## V0.9.42 public alpha
+PASS: 31 sources compiled, 147 headless assertions (141 existing plus six sensor and cannon angle checks), 55 production classes, clean JAR bytecode equivalence. Scoped configuration checks confirm hull changes are limited to engine slots and five module HUD tags. User reports lasers fixed and build mostly functioning in campaign testing. User reports remaining exhaust misalignment and sensor +60 display. Other native checks remain incomplete. Prior headless results retained; this release packaging does not rebuild the tested JAR. The six additional test assertions were reported in the local test results, but their source is not present in the supplied test ZIP; the repository retains the V0.9.41 test suite.
+
 ## V0.9.41 — Guardian defense and loadout
 PASS: clean Java 8 compilation and all 141 existing headless regression assertions; Guardian native dissipation test updated to 65. Configuration diff confirms only approved Guardian stats, standard rear weapon and engine origin coordinates changed in game data. Nozzle origins checked against sprite pixels. Native exhaust appearance, AI facing and existing save loading remain unverified.
 

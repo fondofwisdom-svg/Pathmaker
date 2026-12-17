@@ -105,7 +105,7 @@ public class LuddsAnswer implements OnFireEffectPlugin {
             this.engine = engine;
             this.nativeShot = nativeShot;
             source = nativeShot.getSource();
-            flightAngle = nativeShot.getFacing();
+            flightAngle = weapon == null ? nativeShot.getFacing() : weapon.getCurrAngle();
             shellLocation = new Vector2f(nativeShot.getLocation());
             remainingDamage = damage;
             maxRange = weapon == null ? FALLBACK_RANGE : weapon.getRange();
