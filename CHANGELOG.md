@@ -1,3 +1,10 @@
+## V0.9.43 — cannon targeting, sensors and visual polish
+- Ludd's Answer projectile speed increased from 450 to 750 units/sec; predictive autofire uses the same speed and rejects grazing shots, shield-only intersections, targets whose current hull is outside effective range, and predicted friendly obstructions. Manual fire, range, damage and reload unchanged.
+- Core sensor strength and profile now use base values of 150 instead of the previous flat bonus. Cruiser classification unchanged.
+- Core and cargo exhaust origins and widths revised against the dark nozzle openings in the original sprite artwork. Cargo offsets are mirrored across the two hull origins; attached and released variants use the same geometry. Thrust and idle behavior unchanged.
+- Replacement turret artwork now renders on the native station weapons layer below fighters, instead of above ships. Native combat appearance requires verification.
+- Headless compilation and regression suite passed; native save compatibility, cannon behavior, sensor display, exhaust and layering remain to be checked.
+
 ## V0.9.42 — combat and sensor fixes
 - Core sensor strength and profile increased to 150 via flat modifiers; cruiser class retained.
 - Remove hull-only HUD tag from five attached modules.

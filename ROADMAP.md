@@ -1,12 +1,9 @@
 # Roadmap
 
-Public alpha v0.9.42: feature freeze pending community feedback.
+Public alpha v0.9.43: feature freeze pending campaign testing and community feedback.
 
-- Prioritize reproducible crashes, compatibility, AI engagement and balance.
-- Check Breath clearance and potential self-damage in native combat.
-- Campaign cargo thruster exhaust is deferred as a cosmetic issue.
-- Future module systems and structural refactors are candidates, not commitments. Keep approved mechanics intact.
-
-## Next patch (not included in v0.9.42)
-- Set sensor profile and strength base values directly to 150 instead of flat +60 modifiers; verify native UI.
-- Measure actual dark nozzle openings in sprite pixels and align flame origins and widths individually, with mirrored port/starboard geometry; verify in native combat.
+- Verify native cannon firing and hit rates, including deployment and approaching targets.
+- Verify sensor values display without the former +60 modifier.
+- Verify exhaust centers and widths under idle and full thrust, including detached cargo.
+- Verify fighters render above replacement turrets without obscuring the weapons behind hull art.
+- Prioritize reproducible crashes, compatibility, AI engagement and balance. No new mechanics before campaign stability.

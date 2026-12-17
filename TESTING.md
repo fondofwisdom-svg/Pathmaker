@@ -30,3 +30,6 @@ Verify Guardian flux stats, starting rear Devastator, exhaust alignment in comba
 
 ### V0.9.42 public alpha
 Back up an existing save and load outside combat. Verify sensor stats, attached module hover, stationary cannon targets, Stare firing through friendly hulls and shields without damage or knockback, Breath nozzle and engine alignment. Check detached cargo exhaust. No native game run performed here.
+
+### V0.9.43 public alpha
+Verify the cannon holds fire against out-of-range, crossing and shield-edge-only targets, and remains manually fireable. Check friendly obstructions, native sensor UI, mirrored exhaust at idle and full thrust, and fighters passing above the replacement turrets. Back up and load the existing campaign outside combat. Headless tests do not establish native behavior.

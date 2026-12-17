@@ -52,8 +52,10 @@ public class Martyrdom extends BaseHullMod {
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
         if (hullSize != ShipAPI.HullSize.CRUISER) return;
-        stats.getSensorProfile().modifyFlat(id, 150f - stats.getSensorProfile().getBaseValue());
-        stats.getSensorStrength().modifyFlat(id, 150f - stats.getSensorStrength().getBaseValue());
+        stats.getSensorProfile().unmodifyFlat(id);
+        stats.getSensorProfile().setBaseValue(150f);
+        stats.getSensorStrength().unmodifyFlat(id);
+        stats.getSensorStrength().setBaseValue(150f);
     }
 
     // Called every frame for each ship with this hull mod (amount = seconds since last frame).

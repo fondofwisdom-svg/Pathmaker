@@ -1,6 +1,6 @@
 # Pathmaker
 
-**Public alpha v0.9.42 — by Fondofwisdom**
+**Public alpha v0.9.43 — by Fondofwisdom**
 
 Pathmaker is a modular Luddic Path crusade fortress for Starsector. Six vessels form a single warship, protected by eight orbital shield Guardians. Damaged modules detach and make a final attack; the core can escape stern-first using Ludd's Reversal.
 
@@ -15,7 +15,7 @@ Download the playable ZIP from GitHub Releases, extract the mod folder into Star
 
 Feedback on combat balance, AI engagement, Guardian formation, module detachment, retreat, campaign logistics and compatibility is welcome. Include reproduction steps, game/mod versions, relevant screenshots and crash logs (remove private information).
 
-Known limitations: extreme inward Breath angles can intersect the core outline; self-damage has not been independently ruled out. Combat exhaust alignment still needs refinement; sensor values currently display as a flat bonus. Both are deferred to the next patch. Headless tests do not replace native gameplay verification.
+Known limitations: extreme inward Breath angles can intersect the core outline; self-damage has not been independently ruled out. Revised exhaust alignment, sensor base values, and replacement turret layering require native verification. Headless tests do not replace native gameplay verification.
 
 ## Development
 

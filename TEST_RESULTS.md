@@ -1,3 +1,174 @@
+# V0.9.43 verification
+
+Actual clean compilation and retained regression suite plus four new sensor/layer assertions. Native gameplay not run. The previous cannon test package's additional targeting test sources were not present; the retained targeting suite was executed against the new source.
+
+```text
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: /tmp/pmrelease/repo/src/pathmaker/nex/PathmakerStart.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+PASS compilation (31 source files)
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+PASS below-threshold hit cancels without healing
+PASS crossing threshold clamps at 30 percent
+PASS pending lethal hit cancels
+PASS pending nonlethal hit allowed
+PASS Breath trigger pm_starboard
+PASS Breath trigger pm_starboard_released
+PASS Breath trigger pm_trial_starboard_released
+PASS port excluded
+PASS point-blank inside active shield registers immediately
+PASS outside shield intersects entry boundary
+PASS lowered shield not intercepted
+PASS overload occurs when flux demand exceeds room
+PASS post-breach shell collides with second ship
+PASS post-breach hull receives only surplus HE
+PASS overloaded shield allows same target hull impact
+PASS holding shield receives flux and schedules EMP barrage only
+PASS guardian fallback sets upkeep, efficiency, arc in proper order
+PASS guardian radius configured separately
+PASS Prayers lost target cancels animation without reload
+PASS failed-release helper clears all protection and removes ship
+PASS routing allows clear near-carrier approach
+PASS routing still detours through obstructed carrier path
+PASS Breath shield callback applies 150 percent native damage
+PASS Breath armor callback suppresses original hit to prevent double damage
+PASS native replay armor multiplier
+PASS native replay hull multiplier
+PASS original callback damage combined into one native energy hit
+PASS no direct armor write
+PASS native replay clears temporary multipliers
+PASS native replay does not repeat damage
+TOTAL 30 bug regression assertions passed
+PASS Path colony rate
+PASS Church colony rate
+PASS Player faction rate
+PASS Player-owned market rate
+PASS Other populated market rate
+PASS Reputation below threshold
+PASS Reputation exactly at threshold
+PASS Empty system rate
+PASS Crew capacity clamp
+PASS Full fleet capacity
+TOTAL 10 recruitment assertions passed
+PASS distance
+PASS zero distance
+PASS north angle
+PASS south angle
+PASS angle wrap positive
+PASS angle wrap negative
+PASS multi-turn aim error
+PASS offset x
+PASS offset y
+PASS clamp positive
+PASS clamp negative
+PASS clamp within
+TOTAL 12 assertions passed
+PASS Guardian flux: non-fighter excluded, fraction 1, no stacking, normal budget unchanged (4 assertions)
+PASS Guardian registration (3 assertions)
+PASS redistribution eases in
+PASS redistribution is monotonic and reaches its slot
+PASS redistribution caps relative correction speed
+PASS settled slot stays fixed relative to orbit
+PASS redistribution chooses shorter wrapped route
+PASS paused redistribution does not advance
+PASS core locked to Regroup even before replacement launches
+PASS Engage override is reset
+PASS idle exhaust retained
+PASS exhaust ramps up rather than jumping
+PASS sustained acceleration reaches full exhaust
+PASS exhaust fades gradually
+PASS idle exhaust restored
+PASS player detached craft becomes allied
+PASS enemy craft does not become player ally
+PASS allied parent retains allied designation
+PASS Rammer charge cancellation removes +400 bonus and stops Burn Drive
+PASS polish suite (17 assertions)
+PASS pre-release personality and Reversal registration (8 assertions)
+0    [main] INFO  pathmaker.martyrdom.Martyrdom  - [Pathmaker Propulsion] cargo contribution=2.0; speed=72.0; acceleration=36.5
+PASS two healthy cargo modules add 50 speed and 27.5 acceleration; hunters excluded
+PASS healthy cargo maneuverability
+PASS unchanged contribution does not stack
+1    [main] INFO  pathmaker.martyrdom.Martyrdom  - [Pathmaker Propulsion] cargo contribution=1.5; speed=59.5; acceleration=29.625
+PASS damaged engines reduce only their own module's contribution
+PASS damaged cargo maneuverability scales
+3    [main] INFO  pathmaker.martyrdom.Martyrdom  - [Pathmaker Propulsion] cargo contribution=0.5; speed=34.5; acceleration=15.875
+PASS flamed-out module contributes no thrust
+3    [main] INFO  pathmaker.martyrdom.Martyrdom  - [Pathmaker Propulsion] cargo contribution=1.0; speed=47.0; acceleration=22.75
+PASS removed module stops contributing immediately
+4    [main] INFO  pathmaker.martyrdom.Martyrdom  - [Pathmaker Propulsion] cargo contribution=0.0; speed=22.0; acceleration=9.0
+PASS both cargo modules detached restores original core stats
+PASS cargo modifier is removed rather than left at zero
+PASS detachment restores maneuverability
+PASS emergency bonus is +98 speed and +61 acceleration, does not stack
+PASS emergency braking and turn bonuses retained
+60   [main] INFO  pathmaker.martyrdom.EmergencyRetreat  - [Pathmaker Retreat] propulsion active; native reverse thrust; max speed=120.0; acceleration=70.0
+PASS activation orders retreat and boosts without native graphics or reflection
+PASS aligned core commands backwards and blocks forward
+PASS activation suppresses native rear engines and emits six front trails
+PASS exhaust originates on unchanged nose
+PASS activation preserves actual hull heading
+PASS misaligned core turns and brakes instead of thrusting away from exit
+PASS enemy core reverses toward opposite edge
+PASS repeated advance does not stack boost
+PASS no exit before reaching boundary envelope
+PASS player stern-first exit qualifies at boundary
+PASS inward travel cannot trigger exit
+PASS uncommitted core cannot trigger exit
+PASS dead core cannot escape
+PASS hulk cannot escape
+PASS enemy exit uses positive edge
+PASS opposite boundary cannot trigger exit
+PASS escape goal uses positive Y regardless of side
+PASS pursuer retreats toward negative Y
+PASS handoff sets native retreat and crosses RC10 exit margin
+PASS handoff does not move an already farther-out ship inward
+PASS positive edge handoff crosses native margin
+PASS propulsion suite (33 assertions)
+PASS Rammer 2400 hull retained
+PASS identical armor grid preserves every damaged cell
+PASS armor and decals synchronized
+PASS released engine repaired to full health
+PASS attached hull armor and engine state not changed
+PASS Hunter rotated 90.0 armor position and total loss
+PASS Hunter rotated -90.0 armor position and total loss
+PASS changed grid size conserves total armor deficit
+PASS manual or later detachment preserves actual hull, not threshold reset
+PASS healthy retreat detach remains healthy
+PASS grid capacity limit strips entire destination without negative armor
+PASS sub-one hull retained without minimum healing
+PASS different max hull retains absolute hull loss
+PASS ReleasedDamage (13 assertions)
+PASS matched weapon fully repaired and reactivated
+PASS remaining ammunition retained
+PASS cooldown and aim retained
+PASS unmatched replacement weapon fully repaired
+PASS attached weapon damage not modified
+PASS ammunition capped to replacement maximum
+PASS ReleasedWeapon (6 assertions)
+PASS sensor profile base and effective value 150
+PASS sensor strength base and effective value 150
+PASS external sensor bonus applied to new base without stacking
+PASS station weapons layer is above frigates and below fighters
+PASS sensor and layer suite (4 assertions)
+PASS Breath rejects fighter
+PASS Breath retains hostile station module
+PASS Answer selects intersected module instead of fighter or off-axis center
+PASS Answer holds fire with friendly obstruction
+PASS Answer holds fire when no in-range warship intersects
+PASS targeting suite (5 assertions)
+PASS clean package (55 production classes, no tests or game libraries)
+PASS JAR integrity, class inventory and bytecode equivalence
+
+```
+
+---
+
 ## V0.9.42 public alpha
 PASS: 31 sources compiled, 147 headless assertions (141 existing plus six sensor and cannon angle checks), 55 production classes, clean JAR bytecode equivalence. Scoped configuration checks confirm hull changes are limited to engine slots and five module HUD tags. User reports lasers fixed and build mostly functioning in campaign testing. User reports remaining exhaust misalignment and sensor +60 display. Other native checks remain incomplete. Prior headless results retained; this release packaging does not rebuild the tested JAR. The six additional test assertions were reported in the local test results, but their source is not present in the supplied test ZIP; the repository retains the V0.9.41 test suite.
 

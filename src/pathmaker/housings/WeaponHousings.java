@@ -317,9 +317,9 @@ public class WeaponHousings extends BaseHullMod {
         final Map<WeaponAPI, Mount> mountsByWeapon = new IdentityHashMap<>();
         final Set<DamagingProjectileAPI> seenProjectiles = Collections.newSetFromMap(new IdentityHashMap<>());
 
-        // Builds a Mount for every conventional slot on the hull, fitted or empty, drawn above the ships.
+        // Builds a Mount for every conventional slot on the hull, fitted or empty, drawn on the station weapon layer, below fighters.
         Renderer(ShipAPI ship, CombatEngineAPI engine) {
-            super(CombatEngineLayers.ABOVE_SHIPS_LAYER);
+            super(CombatEngineLayers.STATION_WEAPONS_LAYER);
             this.ship = ship;
             this.engine = engine;
             loadSprite(TRANSPARENT_SPRITE);

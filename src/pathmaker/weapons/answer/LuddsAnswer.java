@@ -32,7 +32,7 @@ public class LuddsAnswer implements OnFireEffectPlugin {
     private static final Color WHITE = new Color(255, 240, 180, 255);
     private static final float FALLBACK_DAMAGE = 5000;
     private static final float FALLBACK_RANGE = 1800;
-    private static final float SHELL_SPEED = 450;
+    static final float SHELL_SPEED = 750;
     private static final float SHIELD_DAMAGE_MULT = 1.5f;
     private static final float OVERLOAD_DURATION = 5f;
     private static final float TRAIL_INTERVAL = .012f;
