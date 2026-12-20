@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.lwjgl.util.vector.Vector2f;
-import pathmaker.PathmakerIds;
+import pathmaker.PathmakerShips;
 
 // Combat plugin that holds Guardian fighters in a shield ring around each Pathmaker.
 // Installed once per battle by the core hullmod, in campaign and missions alike.
@@ -106,7 +106,7 @@ public class GuardianFormation extends BaseEveryFrameCombatPlugin {
     private static List<ShipAPI> findCores(CombatEngineAPI engine) {
         List<ShipAPI> cores = new ArrayList<>();
         for (ShipAPI ship : engine.getShips()) {
-            if (ship != null && ship.isAlive() && !ship.isHulk() && PathmakerIds.CORE_HULL.equals(ship.getHullSpec().getHullId())) {
+            if (ship != null && ship.isAlive() && !ship.isHulk() && PathmakerShips.isCore(ship)) {
                 cores.add(ship);
             }
         }

@@ -5,6 +5,10 @@ import com.fs.starfarer.api.PluginPick;
 import com.fs.starfarer.api.campaign.CampaignPlugin.PickPriority;
 import com.fs.starfarer.api.combat.AutofireAIPlugin;
 import com.fs.starfarer.api.combat.WeaponAPI;
+import com.fs.starfarer.api.combat.MissileAPI;
+import com.fs.starfarer.api.combat.MissileAIPlugin;
+import com.fs.starfarer.api.combat.ShipAPI;
+import pathmaker.weapons.prayers.PrayerGuidance;
 import pathmaker.weapons.breath.BreathAI;
 import pathmaker.weapons.answer.AnswerAI;
 import pathmaker.weapons.stare.StareAI;
@@ -17,6 +21,16 @@ public class StareModPlugin extends BaseModPlugin {
         if (!sector.hasScript(pathmaker.campaign.FlockRecruitment.class)) {
             sector.addScript(new pathmaker.campaign.FlockRecruitment());
         }
+    }
+
+    // Register Prayers at native AI selection as well as in the manual launcher.
+    // Never override guidance for another mod's missile or a conventional weapon.
+    @Override
+    public PluginPick<MissileAIPlugin> pickMissileAI(MissileAPI missile, ShipAPI launchingShip) {
+        if (missile != null && PathmakerIds.PRAYERS_PROJECTILE.equals(missile.getProjectileSpecId())) {
+            return new PluginPick<>(new PrayerGuidance(missile, null), PickPriority.MOD_SPECIFIC);
+        }
+        return null;
     }
 
     // Game asks which autofire AI each weapon uses; we supply ours for Answer, Breath and Stare, null means "use default".

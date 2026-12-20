@@ -23,6 +23,16 @@ with tempfile.TemporaryDirectory(prefix='pathmaker-tests-') as temporary:
     sources = sorted(root.glob('src/**/*.java')) + sorted(root.glob('data/missions/**/*.java'))
     subprocess.run(['javac', '--release', '8', '-cp', classpath, '-d', str(classes), *map(str, sources)], check=True)
     print(f'PASS compilation ({len(sources)} source files)', flush=True)
+    # The minimal development handoff lacks the game JSON JAR, required by
+    # reflection over MissileAPI. Use a test-only type when it is absent.
+    has_json = any(
+        zipfile.is_zipfile(entry) and 'org/json/JSONObject.class' in zipfile.ZipFile(entry).namelist()
+        for entry in classpath.split(os.pathsep)
+    )
+    if not has_json:
+        stub = root / 'tests/fixtures/api-stubs/org/json/JSONObject.java'
+        subprocess.run(['javac', '--release', '8', '-d', str(classes), str(stub)], check=True)
+        print('Test-only JSON type stub (no JSON behavior exercised)', flush=True)
     test_sources = sorted((root / 'tests').glob('*Test.java'))
     test_cp = os.pathsep.join([str(classes), classpath])
     subprocess.run(['javac', '--release', '8', '-cp', test_cp, '-d', str(classes), *map(str, test_sources)], check=True)

@@ -12,6 +12,7 @@ import java.io.IOException;
 import org.lwjgl.util.vector.Vector2f;
 import pathmaker.Geometry;
 import pathmaker.PathmakerIds;
+import pathmaker.PathmakerShips;
 
 // Runs one Prayers launcher (doors, staggered launches); EveryFrameWeaponEffectPlugin named in pm_ludds_prayers.wpn.
 public class PrayerLauncher implements EveryFrameWeaponEffectPlugin {
@@ -82,7 +83,7 @@ public class PrayerLauncher implements EveryFrameWeaponEffectPlugin {
         launcher.setCurrAngle(launchFacing);
         if (engine.isPaused() || amount <= 0) return;
 
-        String hullId = ship.getHullSpec().getHullId();
+        String hullId = PathmakerShips.hullIdentity(ship);
         boolean detached = hullId.endsWith(PathmakerIds.RELEASED_SUFFIX);
         float cycle = detached ? DETACHED_CYCLE : ATTACHED_CYCLE;
         loadTextures();

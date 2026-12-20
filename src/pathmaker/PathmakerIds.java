@@ -16,6 +16,7 @@ public final class PathmakerIds {
     public static final String STARE_WEAPON = "pm_ludds_stare";
     public static final String BREATH_WEAPON = "pm_ludds_breath";
     public static final String PRAYERS_WEAPON = "pm_ludds_prayers";
+    public static final String PRAYERS_PROJECTILE = "pm_prayer_missile";
     public static final String ANSWER_WEAPON = "pm_ludds_answer";
     public static final String BREATH_PROJECTILE = "pm_breath_plasma";
 

@@ -15,6 +15,8 @@ import exerelin.campaign.customstart.CustomStart;
 import exerelin.campaign.StartSetupPostTimePass;
 import exerelin.utilities.NexUtilsFaction;
 import java.util.Map;
+import pathmaker.PathmakerIds;
+import pathmaker.PathmakerShips;
 
 /** Nexerelin menu entry. Campaign finalization runs once, after world generation. */
 public class PathmakerStart extends CustomStart {
@@ -75,7 +77,7 @@ public class PathmakerStart extends CustomStart {
         else if (fuelDifference < 0) cargo.removeFuel(-fuelDifference);
         cargo.getCredits().set(CREDITS);
         for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
-            if ("pm_pathmaker".equals(member.getHullSpec().getHullId())) {
+            if (PathmakerIds.CORE_HULL.equals(PathmakerShips.hullIdentity(member.getHullSpec()))) {
                 fleet.getFleetData().setFlagship(member);
                 member.setCaptain(sector.getPlayerPerson());
                 member.getRepairTracker().setCR(member.getRepairTracker().getMaxCR());

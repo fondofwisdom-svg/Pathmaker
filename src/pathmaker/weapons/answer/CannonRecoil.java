@@ -9,6 +9,7 @@ import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
 import java.util.List;
 import pathmaker.PathmakerIds;
+import pathmaker.PathmakerShips;
 
 // Ludd's Answer barrel recoil on the assault module's sprite; an EveryFrameCombatPlugin added by LuddsAnswer.onFire.
 final class CannonRecoil extends BaseEveryFrameCombatPlugin {
@@ -51,7 +52,7 @@ final class CannonRecoil extends BaseEveryFrameCombatPlugin {
 
     private static ShipAPI findAssaultModule(CombatEngineAPI engine, ShipAPI core) {
         for (ShipAPI module : core.getChildModulesCopy()) {
-            if (module.isAlive() && engine.isEntityInPlay(module) && PathmakerIds.ASSAULT_HULL.equals(module.getHullSpec().getHullId())) {
+            if (module.isAlive() && engine.isEntityInPlay(module) && PathmakerIds.ASSAULT_HULL.equals(PathmakerShips.hullIdentity(module))) {
                 return module;
             }
         }

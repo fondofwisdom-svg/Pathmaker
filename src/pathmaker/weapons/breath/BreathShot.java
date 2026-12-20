@@ -12,6 +12,7 @@ import org.lwjgl.util.vector.Vector2f;
 // fired projectile, and pm_breath_plasma.proj names this class in "onFireEffect".
 public final class BreathShot implements OnFireEffectPlugin {
     private static final float[] LANE_ANGLE_OFFSETS = {-9f, -6f, -3f, 3f, 6f, 9f};
+    static final float[] RELIABLE_AIM_LANES = {0f, -3f, 3f, -6f, 6f};
     private static final float PACKETS_PER_SHOT = 6f;
     private static final float LANE_ANGLE_JITTER = 2f;
     private static final Random RANDOM = new Random();
@@ -49,9 +50,10 @@ public final class BreathShot implements OnFireEffectPlugin {
         }
     }
 
-    // Sets a packet's damage and makes its shield hits cause soft flux instead of hard flux.
+    // Sets each packet's damage and explicitly forces hard flux on shields.
     private static void makePacket(DamagingProjectileAPI projectile, float packetDamage) {
         projectile.setDamageAmount(packetDamage);
-        projectile.getDamage().setSoftFlux(true);
+        projectile.getDamage().setSoftFlux(false);
+        projectile.getDamage().setForceHardFlux(true);
     }
 }

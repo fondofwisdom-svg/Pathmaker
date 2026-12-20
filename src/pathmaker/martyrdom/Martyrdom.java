@@ -229,7 +229,7 @@ public class Martyrdom extends BaseHullMod {
         // True if a living assault module is still attached.
         private static boolean hasLiveAssaultModule(CombatEngineAPI engine, ShipAPI core) {
             for (ShipAPI module : core.getChildModulesCopy()) {
-                if (PathmakerIds.ASSAULT_HULL.equals(module.getHullSpec().getHullId()) && module.isAlive() && engine.isEntityInPlay(module)) {
+                if (PathmakerIds.ASSAULT_HULL.equals(PathmakerShips.hullIdentity(module)) && module.isAlive() && engine.isEntityInPlay(module)) {
                     return true;
                 }
             }
@@ -301,7 +301,7 @@ public class Martyrdom extends BaseHullMod {
             float propulsionContribution = 0f;
             boolean thrusting = core.getEngineController().isAccelerating() && !core.getEngineController().isFlamedOut();
             for (ShipAPI module : core.getChildModulesCopy()) {
-                String hullId = module.getHullSpec().getHullId();
+                String hullId = PathmakerShips.hullIdentity(module);
                 if (!hullId.equals(PathmakerIds.TRANSPORT_HULL) && !hullId.equals(PathmakerIds.STARBOARD_TRANSPORT_HULL)) continue;
                 if (!module.isAlive() || module.isHulk() || !engine.isEntityInPlay(module)) continue;
                 ShipEngineControllerAPI engineController = module.getEngineController();
@@ -430,7 +430,7 @@ public class Martyrdom extends BaseHullMod {
 
     // Replaces an attached module with a free "_released" ship carrying its state, then hands it to a Pursuit AI.
     static Pursuit release(CombatEngineAPI engine, ShipAPI core, ShipAPI attachedModule, ModuleState state) {
-        String hullId = attachedModule.getHullSpec().getHullId();
+        String hullId = PathmakerShips.hullIdentity(attachedModule);
         Vector2f releaseLocation = new Vector2f(attachedModule.getLocation());
         float releaseFacing = attachedModule.getFacing() + releaseTurn(hullId);
         Map<String, WeaponAPI> attachedWeaponsBySlot = new HashMap<>();

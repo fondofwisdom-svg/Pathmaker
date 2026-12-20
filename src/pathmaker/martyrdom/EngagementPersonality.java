@@ -7,6 +7,7 @@ import com.fs.starfarer.api.combat.ShipAIPlugin;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import pathmaker.PathmakerIds;
+import pathmaker.PathmakerShips;
 
 /** Native AI, with an aggressive default only while an attached Breath is available. */
 final class EngagementPersonality {
@@ -28,7 +29,7 @@ final class EngagementPersonality {
         if (config == null) return;
         boolean attachedBreath = false;
         if (!retreating) for (ShipAPI module : core.getChildModulesCopy()) {
-            String hullId = module.getHullSpec().getHullId();
+            String hullId = PathmakerShips.hullIdentity(module);
             if (module.isAlive() && (PathmakerIds.PORT_HULL.equals(hullId) || PathmakerIds.STARBOARD_HULL.equals(hullId))) {
                 attachedBreath = true;
                 break;

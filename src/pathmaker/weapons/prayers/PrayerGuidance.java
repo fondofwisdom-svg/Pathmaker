@@ -20,8 +20,7 @@ public class PrayerGuidance implements MissileAIPlugin, GuidedMissileAI {
     private static final float RETARGET_RANGE = 5000;
     private static final float MAX_LEAD_TIME = 2f;
     private static final float TURN_GAIN = 5;
-    private static final float MAX_TURN_RATE = 80;
-    private static final float TURN_ACCELERATION = 120;
+    private static final float AIM_TOLERANCE = 1f;
     private static final Color TRAIL_COLOR = new Color(255, 205, 65, 105);
 
     private final MissileAPI missile;
@@ -44,14 +43,20 @@ public class PrayerGuidance implements MissileAIPlugin, GuidedMissileAI {
     // Note: flares are missiles, so they can't distract these missiles.
     @Override
     public void setTarget(CombatEntityAPI newTarget) {
-        if (newTarget instanceof ShipAPI) target = (ShipAPI) newTarget;
+        if (newTarget instanceof ShipAPI) {
+            ShipAPI ship = (ShipAPI) newTarget;
+            CombatEngineAPI engine = Global.getCombatEngine();
+            if (engine != null && PrayerLauncher.isValidTarget(engine, missile.getOwner(), ship)) {
+                target = ship;
+            }
+        }
     }
 
     // Every frame (amount = seconds): thrust, fly straight while ejecting, then retarget if needed and steer at the lead point.
     @Override
     public void advance(float amount) {
         CombatEngineAPI engine = Global.getCombatEngine();
-        if (engine == null || engine.isPaused() || missile.isFizzling() || missile.isFading()) return;
+        if (engine == null || engine.isPaused() || amount <= 0 || missile.isFizzling() || missile.isFading()) return;
         flightTime += amount;
         emitTrail(engine, amount);
         missile.giveCommand(ShipCommand.ACCELERATE);
@@ -84,12 +89,19 @@ public class PrayerGuidance implements MissileAIPlugin, GuidedMissileAI {
         return (float) Math.toDegrees(Math.atan2(dy + targetVelocity.y * leadTime, dx + targetVelocity.x * leadTime));
     }
 
-    // Turns towards the desired facing by setting the spin speed directly, limited in rate and acceleration.
+    // Ask the native missile engine to turn; compensate for its current angular momentum.
+    // Native steering respects the projectile engine specification instead of writing spin directly.
     private void steerTowards(float desiredFacing, float amount) {
         float facingError = Geometry.aimError(missile.getFacing(), desiredFacing);
-        float desiredTurnRate = Geometry.clamp(facingError * TURN_GAIN, MAX_TURN_RATE);
-        float currentTurnRate = missile.getAngularVelocity();
-        float maxChange = TURN_ACCELERATION * amount;
-        missile.setAngularVelocity(currentTurnRate + Geometry.clamp(desiredTurnRate - currentTurnRate, maxChange));
+        float turnRate = missile.getMaxTurnRate();
+        float turnAcceleration = missile.getTurnAcceleration();
+        if (turnRate <= 0 || turnAcceleration <= 0) return;
+        float desiredTurnRate = Math.abs(facingError) <= AIM_TOLERANCE ? 0f
+                : Geometry.clamp(facingError * TURN_GAIN, turnRate);
+        float rateError = desiredTurnRate - missile.getAngularVelocity();
+        // Half a frame's acceleration is a small deadband to avoid alternating turn commands.
+        float tolerance = Math.max(.1f, turnAcceleration * amount * .5f);
+        if (rateError > tolerance) missile.giveCommand(ShipCommand.TURN_LEFT);
+        else if (rateError < -tolerance) missile.giveCommand(ShipCommand.TURN_RIGHT);
     }
 }

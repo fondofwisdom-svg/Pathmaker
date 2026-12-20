@@ -29,7 +29,6 @@ final class Pursuit implements ShipAIPlugin {
     private static final String RAM_CHARGE_SPEED_ID = "pm_ram_charge";
     // Times in seconds.
     private static final float PROTECTION_TIME = 3f;
-    private static final float MIN_SEPARATION_TIME = .65f;
     private static final float ARMING_TIME = 1.2f;
     private static final float MAX_LIFETIME = 100f;
     private static final float RETARGET_INTERVAL = .7f;
@@ -89,7 +88,7 @@ final class Pursuit implements ShipAIPlugin {
         flags.advance(amount);
         if (age >= PROTECTION_TIME) Martyrdom.setReleaseProtection(releasedShip, false);
         if (!separated) {
-            if (age < MIN_SEPARATION_TIME || !isClearOfCarrier() || !isOutsideRoutingField()) {
+            if (!hasClearedCarrierHull()) {
                 holdSeparation();
                 return;
             }
@@ -347,6 +346,15 @@ final class Pursuit implements ShipAIPlugin {
             envelope = Math.max(envelope, Geometry.distance(carrier.getLocation(), piece.getLocation()) + extent(piece));
         }
         return envelope;
+    }
+
+    // Collision immunity is only needed while the actual hull outlines overlap.
+    // The larger navigation circle is for steering, not collision immunity.
+    private boolean hasClearedCarrierHull() {
+        for (ShipAPI piece : carrierPieces()) {
+            if (isTouchingHull(piece)) return false;
+        }
+        return true;
     }
 
     // True if this ship is at least 35 units clear of every carrier piece.

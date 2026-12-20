@@ -90,6 +90,9 @@ public final class BreathDamage implements DamageTakenModifier, DamageListener {
 
         BreathHeat.contact(ship, point, shieldHit);
         if (shieldHit) {
+            // Preserve hard flux through the native hit callback, including copied damage objects.
+            damage.setSoftFlux(false);
+            damage.setForceHardFlux(true);
             damage.getModifier().modifyMult(MODIFIER_ID, SHIELD_DAMAGE_MULT);
             return MODIFIER_ID;
         }

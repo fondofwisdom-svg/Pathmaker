@@ -130,11 +130,31 @@ public final class BugRegressionTest {
         float[][] gridValues={{30}};ArmorGridAPI grid=proxy(ArmorGridAPI.class,(n,a)->{switch(n){case "getGrid":return gridValues;case "getCellAtLocation":return new int[]{0,0};case "getArmorValue":return gridValues[0][0];case "setArmorValue":gridValues[0][0]=(Float)a[2];break;case "getLocation":return new Vector2f();}return null;});
         ShipAPI target=proxy(ShipAPI.class,(n,a)->{switch(n){case "getArmorGrid":return grid;case "getMutableStats":return stats;case "isAlive":return true;case "getLocation":return new Vector2f();}return null;});
         Object listener=construct(breathType,new Class<?>[]{ShipAPI.class},target);
-        MutableStat modifier=new MutableStat(1);float[] callbackDamage={10f};DamageAPI damage=proxy(DamageAPI.class,(n,a)->n.equals("getModifier")?modifier:n.equals("getDamage")?callbackDamage[0]:null);
+        MutableStat modifier=new MutableStat(1);float[] callbackDamage={10f};
+        boolean[] fluxFlags={true,false};
+        DamageAPI damage=proxy(DamageAPI.class,(n,a)->{
+            switch(n) {
+                case "getModifier": return modifier;
+                case "getDamage": return callbackDamage[0];
+                case "setSoftFlux": fluxFlags[0]=(Boolean)a[0]; break;
+                case "setForceHardFlux": fluxFlags[1]=(Boolean)a[0]; break;
+            }
+            return null;
+        });
         DamagingProjectileAPI packet=proxy(DamagingProjectileAPI.class,(n,a)->n.equals("getProjectileSpecId")?"pm_breath_plasma":n.equals("getDamageAmount")?0f:null);
         Method callback=method(breathType,"modifyDamageTaken",Object.class,CombatEntityAPI.class,DamageAPI.class,Vector2f.class,boolean.class);
         callback.invoke(listener,packet,target,damage,new Vector2f(),true);
         check("Breath shield callback applies 150 percent native damage",near(modifier.getModifiedValue(),1.5f));
+        check("Breath shield callback explicitly forces hard flux",!fluxFlags[0]&&fluxFlags[1]);
+        fluxFlags[0]=true; fluxFlags[1]=false;
+        float[] packetAmount={0f};
+        DamagingProjectileAPI firedPacket=proxy(DamagingProjectileAPI.class,(n,a)->{
+            if(n.equals("getDamage")) return damage;
+            if(n.equals("setDamageAmount")) packetAmount[0]=(Float)a[0];
+            return null;
+        });
+        method(cls("weapons.breath.BreathShot"),"makePacket",DamagingProjectileAPI.class,float.class).invoke(null,firedPacket,20f/6f);
+        check("Every Breath packet forces hard flux and preserves one-sixth volley damage",!fluxFlags[0]&&fluxFlags[1]&&near(packetAmount[0],20f/6f));
         callback.invoke(listener,packet,target,damage,new Vector2f(),false);
         check("Breath armor callback suppresses original hit to prevent double damage",near(modifier.getModifiedValue(),0));
         List<Object[]> replayCalls = new ArrayList<>();

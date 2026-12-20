@@ -1,3 +1,26 @@
+## V0.9.47 — Breath targeting and shield pressure
+- Ludd's Breath shield hits now explicitly generate hard flux, at the existing 1.5x shield damage multiplier. Set native hard-flux flags on every packet and in the shield-hit callback; damage, own flux cost and all other weapon parameters unchanged.
+- Ludd's Breath autofire: acquire reachable hull or active shield edges and check the actual damaging spray rays from the muzzle before firing. Ignore empty collision-radius circles, keep fighter exclusion, and preserve all weapon stats and mechanical arcs. Outer-only grazes are conservatively excluded because one outer lane is randomly omitted. Thirteen new headless cone and autofire checks passed, including a better-than-centre aim-angle test. Prefer the angle that maximizes nominal spray coverage, with a 0.10-second refresh and exact fire gating every frame; native timing/aim validation pending.
+- Ludd's Breath: show native base DPS and flux/second, and explicitly put effective per-volley damage and maximum shield/armor/hull DPS in the primary weapon data section. Clarify the scripted multipliers override the standard Energy ratios; no weapon balance changes. Native tooltip visual verification pending.
+
+## V0.9.46 — Prayers guidance test
+- Register custom Prayer guidance through the native missile AI selection hook in addition to assigning the selected target at launch. Conventional missiles remain untouched.
+- Replace direct angular velocity changes with native turn commands and angular-rate feedback. Retain the initial 0.65-second straight ejection, predictive targeting, range, timing and approved weapon stats.
+- Ignore invalid external target redirects and retain enemy-only target acquisition and reacquisition.
+- Full headless suite passed, including 11 new missile guidance checks. Missile tracking confirmed in player campaign testing; D-mod inheritance across modules remains planned separately.
+
+## V0.9.45 — damaged hull identity
+- Resolve the functional hull identity centrally instead of comparing the raw hull id. Starsector's generated _default_D variants and explicit D-hull parent/base identities are recognized without reading, removing or altering D-mods.
+- Apply the shared check to the core, all attached and released module roles, Guardians, cannon recoil, Breath, Prayers, cargo propulsion, engagement and custom-start recognition. A damaged module still resolves to its proper released hull.
+- Preserve all D-mod penalties, normal hull IDs, variant data, weapon parameters and previous collision and rendering changes. Fighter layering was confirmed in native v0.9.44 testing.
+- Clean build and 238 headless assertions passed, including 63 damaged-hull checks. Player confirmed the damaged-hull functionality fix in campaign testing.
+
+## V0.9.44 — detachment collision and visuals
+- Restore normal ship collision as soon as a released module's hull outline is clear of every surviving Pathmaker component. The previous minimum timer and outer routing field no longer delay collision restoration. The existing separation push, navigation, damage protection duration, detonation trigger, and attack parameters are unchanged.
+- Move replacement weapon housings to the layer immediately before phased ships, earlier than the previous station weapons layer. This is a visual correction candidate; native fighter overlap and turret visibility still need confirmation.
+- Add a brief AI assistance disclosure to the README.
+- Add 30 headless separation assertions across all five released hulls. Existing regression suite and clean package pass. Native gameplay not run.
+
 ## V0.9.43 — cannon targeting, sensors and visual polish
 - Ludd's Answer projectile speed increased from 450 to 750 units/sec; predictive autofire uses the same speed and rejects grazing shots, shield-only intersections, targets whose current hull is outside effective range, and predicted friendly obstructions. Manual fire, range, damage and reload unchanged.
 - Core sensor strength and profile now use base values of 150 instead of the previous flat bonus. Cruiser classification unchanged.

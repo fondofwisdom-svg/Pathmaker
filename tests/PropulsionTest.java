@@ -28,7 +28,7 @@ public final class PropulsionTest {
     }
     public static void main(String[] args) throws Exception {
         State state=new State();
-        Cargo left=new Cargo("pm_transport"),right=new Cargo("pm_transport_r"),hunter=new Cargo("pm_port");
+        Cargo left=new Cargo("pm_transport_default_D"),right=new Cargo("pm_transport_r"),hunter=new Cargo("pm_port");
         List<ShipAPI> children=new ArrayList<>(Arrays.asList(left.ship,right.ship,hunter.ship));
         ShipEngineControllerAPI idleController=BugRegressionTest.proxy(ShipEngineControllerAPI.class,(n,a)->null);
         boolean[] renderRear={true}, retreat={false};
@@ -42,7 +42,7 @@ public final class PropulsionTest {
         Object controller=controllerType.getConstructor().newInstance();
         Method update=BugRegressionTest.method(controllerType,"updateCargoPropulsion",CombatEngineAPI.class,ShipAPI.class,float.class);
         update.invoke(controller,engine,core,.1f);
-        check("two healthy cargo modules add 50 speed and 27.5 acceleration; hunters excluded",state.matches(72,36.5f));
+        check("damaged-id and ordinary healthy cargo modules add 50 speed and 27.5 acceleration; hunters excluded",state.matches(72,36.5f));
         check("healthy cargo maneuverability",near(state.stats.get("getDeceleration").getModifiedValue(),15)&&near(state.stats.get("getMaxTurnRate").getModifiedValue(),6)&&near(state.stats.get("getTurnAcceleration").getModifiedValue(),8));
         update.invoke(controller,engine,core,.1f);
         check("unchanged contribution does not stack",state.matches(72,36.5f));

@@ -29,6 +29,8 @@ import org.lwjgl.util.vector.Vector2f;
 // "Integrated Weapon Housings" hull mod (hull_mods.csv, built into the Pathmaker hulls): hides the
 // real sprites of fitted ballistic and missile weapons and draws Pathmaker housings with recoil instead.
 public class WeaponHousings extends BaseHullMod {
+    // After normal ship hulls, before the station weapon and fighter passes.
+    private static final CombatEngineLayers HOUSING_LAYER = CombatEngineLayers.BELOW_PHASED_SHIPS_LAYER;
     private static final String RENDERER_KEY = "pm_housing_renderer";
     private static final String SPRITE_DIRECTORY = "graphics/weapons/pathmaker/housings/";
     private static final String TRANSPARENT_SPRITE = "transparent";
@@ -317,9 +319,9 @@ public class WeaponHousings extends BaseHullMod {
         final Map<WeaponAPI, Mount> mountsByWeapon = new IdentityHashMap<>();
         final Set<DamagingProjectileAPI> seenProjectiles = Collections.newSetFromMap(new IdentityHashMap<>());
 
-        // Builds a Mount for every conventional slot on the hull, fitted or empty, drawn on the station weapon layer, below fighters.
+        // Builds a Mount for every conventional slot on the hull, fitted or empty, drawn before the station weapon and fighter passes.
         Renderer(ShipAPI ship, CombatEngineAPI engine) {
-            super(CombatEngineLayers.STATION_WEAPONS_LAYER);
+            super(HOUSING_LAYER);
             this.ship = ship;
             this.engine = engine;
             loadSprite(TRANSPARENT_SPRITE);
@@ -376,7 +378,7 @@ public class WeaponHousings extends BaseHullMod {
         // Called by the engine to draw on this plugin's layer; housings are hidden while the ship is phased.
         @Override
         public void render(CombatEngineLayers layer, ViewportAPI viewport) {
-            if (isExpired() || ship.isPhased() || ship.isDoNotRender()) return;
+            if (layer != HOUSING_LAYER || isExpired() || ship.isPhased() || ship.isDoNotRender()) return;
             for (Mount mount : mounts) mount.render(ship);
         }
     }
