@@ -49,3 +49,6 @@ Test both attached and detached Hunters against narrow ships, irregular hulls an
 Verify that sustained Breath fire builds hard flux on raised enemy shields. All six packet damage objects and the pre-hit shield callback explicitly set the native hard-flux flag. No change to the 150 percent shield/armor, 25 percent hull multipliers or shooter flux cost.
 
 Aim preference check: on an irregular or elongated enemy, compare centre-facing fire with a reachable exposed hull edge. The turret periodically seeks the bearing with greater actual lane coverage, and checks the current muzzle cone every frame. Native ship motion and random lane jitter are still not simulated by the headless tests.
+
+### V0.9.48 — Rotated Breath arcs
+Turn the core through several headings; verify both Hunters acquire real targets in their mechanically allowed arcs and the starboard force-fire path remains gated by actual cone contact. Repeat after detachment and with a damaged hull.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Public alpha v0.9.47: campaign testing and bug fixes before the final feature.
+Public alpha v0.9.48: campaign testing and bug fixes before the final feature.
 
 - Verify native cannon firing and hit rates, including deployment and approaching targets.
 - Verify sensor values display without the former +60 modifier.

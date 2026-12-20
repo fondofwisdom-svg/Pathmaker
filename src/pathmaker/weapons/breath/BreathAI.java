@@ -185,10 +185,13 @@ public class BreathAI implements AutofireAIPlugin {
     }
 
     private void considerAim(Aim best, ShipAPI ship, Vector2f pivot, Vector2f from, Vector2f point, float range) {
+        // WeaponAPI.getArcFacing() returns the slot's local angle, not its
+        // current world facing. Native slot arc checks add the owner's facing.
+        float arcFacing = weapon.getShip().getFacing() + weapon.getArcFacing();
         float relativeAngle = Geometry.clamp(
-                Geometry.aimError(weapon.getArcFacing(), Geometry.angleTo(pivot, point)), weapon.getArc() * .5f);
+                Geometry.aimError(arcFacing, Geometry.angleTo(pivot, point)), weapon.getArc() * .5f);
         if (!best.tested.add(Math.round(relativeAngle * 2f))) return;
-        float angle = weapon.getArcFacing() + relativeAngle;
+        float angle = arcFacing + relativeAngle;
         // Rotate the real muzzle offset with the projected turret bearing.
         float muzzleBearing = Geometry.angleTo(pivot, from) + Geometry.aimError(weapon.getCurrAngle(), angle);
         Vector2f projectedMuzzle = Geometry.offset(pivot, muzzleBearing, Geometry.distance(pivot, from));

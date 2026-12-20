@@ -1,3 +1,6 @@
+## V0.9.48 — Breath rotating arc correction
+- Convert hull-relative turret slot bearings to world-space bearings before targeting, fixing missed targets after the Pathmaker turns. Keep both mirrored arcs, force-fire behavior, actual cone gating and hard flux unchanged. Added 72 headless checks across six Hunter hull identities and four world headings. Native gameplay verification pending.
+
 ## V0.9.47 — Breath targeting and shield pressure
 - Ludd's Breath shield hits now explicitly generate hard flux, at the existing 1.5x shield damage multiplier. Set native hard-flux flags on every packet and in the shield-hit callback; damage, own flux cost and all other weapon parameters unchanged.
 - Ludd's Breath autofire: acquire reachable hull or active shield edges and check the actual damaging spray rays from the muzzle before firing. Ignore empty collision-radius circles, keep fighter exclusion, and preserve all weapon stats and mechanical arcs. Outer-only grazes are conservatively excluded because one outer lane is randomly omitted. Thirteen new headless cone and autofire checks passed, including a better-than-centre aim-angle test. Prefer the angle that maximizes nominal spray coverage, with a 0.10-second refresh and exact fire gating every frame; native timing/aim validation pending.

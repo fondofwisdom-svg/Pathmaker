@@ -79,7 +79,13 @@ public final class BreathConeTest {
         BugRegressionTest.check("Breath rejects lowered shield",!(Boolean)hits.invoke(null,shieldTarget.ship,muzzle,0f,1000f));
 
         List<ShipAPI> ships=new ArrayList<>();
+        float[] shipFacing={0},localArc={0};
+        String[] hullId={"pm_port"};
+        int[] forcedFire={0};
+        ShipHullSpecAPI sourceSpec=BugRegressionTest.proxy(ShipHullSpecAPI.class,(n,a)->n.equals("getHullId")?hullId[0]:null);
         ShipAPI source=BugRegressionTest.proxy(ShipAPI.class,(n,a)->{
+            if(n.equals("getFacing")) return shipFacing[0];
+            if(n.equals("getHullSpec")) return sourceSpec;
             if(n.equals("isAlive")) return true;
             if(n.equals("getFluxTracker")) return FLUX;
             return null;
@@ -92,6 +98,8 @@ public final class BreathConeTest {
                 case "getLocation": return new Vector2f();
                 case "getFirePoint": return pathmaker.Geometry.offset(new Vector2f(),bearing[0],34);
                 case "getArc": return arc[0];
+                case "getArcFacing": return localArc[0];
+                case "setForceFireOneFrame": if((Boolean)a[0]) forcedFire[0]++; break;
                 case "getCurrAngle": return bearing[0];
                 case "getRange": return 1000f;
             }
@@ -127,6 +135,36 @@ public final class BreathConeTest {
             edge.fighter=true;
             ai.advance(.2f);
             BugRegressionTest.check("Autofire still rejects fighters",!ai.shouldFire());
+
+            // Native arc facing is local to the ship. Test rotated combat headings,
+            // across both attached and detached Hunter variants, including D-hulls.
+            arc[0]=200f;
+            String[] variants={"pm_port","pm_starboard","pm_port_released","pm_starboard_released","pm_starboard_default_D","pm_starboard_released_default_D"};
+            float[] arcCenters={75,-75,-15,15,-75,15};
+            for(int i=0;i<variants.length;i++) {
+                hullId[0]=variants[i];
+                localArc[0]=arcCenters[i];
+                boolean starboard=variants[i].contains("starboard");
+                for(float heading:new float[]{0,90,180,270}) {
+                    shipFacing[0]=heading;
+                    bearing[0]=heading+localArc[0];
+                    Vector2f enemy=pathmaker.Geometry.offset(new Vector2f(),bearing[0],800f);
+                    Hull rotatedTarget=new Hull(enemy.x,enemy.y,enemy.x-15,enemy.y-15,enemy.x+15,enemy.y+15);
+                    ships.clear(); ships.add(rotatedTarget.ship);
+                    forcedFire[0]=0;
+                    BreathAI rotatedAI=new BreathAI(weapon);
+                    rotatedAI.advance(.2f);
+                    BugRegressionTest.check(variants[i]+" heading "+heading+" targets world-space arc",
+                        rotatedAI.shouldFire() && rotatedAI.getTargetShip()==rotatedTarget.ship
+                        && Math.abs(pathmaker.Geometry.aimError(bearing[0],pathmaker.Geometry.angleTo(new Vector2f(),rotatedAI.getTarget())))<10f);
+                    BugRegressionTest.check(variants[i]+" heading "+heading+" force-fire respects side",
+                        starboard?forcedFire[0]==1:forcedFire[0]==0);
+                    bearing[0]+=60f;
+                    rotatedAI.advance(.2f);
+                    BugRegressionTest.check(variants[i]+" heading "+heading+" does not force-fire away from actual enemy",
+                        !rotatedAI.shouldFire() && (starboard?forcedFire[0]==1:forcedFire[0]==0));
+                }
+            }
         } finally { Global.setCombatEngine(null); }
     }
 }
