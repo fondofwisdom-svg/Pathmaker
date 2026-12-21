@@ -45,7 +45,11 @@ public final class PathmakerShips {
 
     // True for one of the five still-attached modules; released ones have a "_released" hull id and don't match.
     public static boolean isDetachableModule(ShipAPI ship) {
-        String hullId = hullIdentity(ship);
+        return ship != null && isDetachableHull(ship.getHullSpec());
+    }
+
+    public static boolean isDetachableHull(ShipHullSpecAPI spec) {
+        String hullId = hullIdentity(spec);
         return hullId.equals(PathmakerIds.ASSAULT_HULL)
                 || hullId.equals(PathmakerIds.PORT_HULL)
                 || hullId.equals(PathmakerIds.STARBOARD_HULL)

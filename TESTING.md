@@ -52,3 +52,31 @@ Aim preference check: on an irregular or elongated enemy, compare centre-facing 
 
 ### V0.9.48 — Rotated Breath arcs
 Turn the core through several headings; verify both Hunters acquire real targets in their mechanically allowed arcs and the starboard force-fire path remains gated by actual cone contact. Repeat after detachment and with a damaged hull.
+
+### V0.9.49 — Martyr release hull lock
+Under sustained fire, check the Rammer and other four modules immediately after crossing the 30% threshold, plus a retreat release at higher health. Confirm no further hull loss during the existing warning delay, no healing, armor damage still retained, and normal released damage handling (including the existing 90% reduction for 3 seconds). Native scripts that bypass the game's hull damage listener are not covered by this lock.
+
+### V0.9.49 — Deployment and version checking
+Verify the core shows 80 DP in the fleet deployment interface, while its unmodified recovery cost remains 65 supplies. Before a public update check, publish the playable ZIP as `Pathmaker-0.9.49-public-alpha-Fondofwisdom.zip` under GitHub tag `v0.9.49`, then publish `pathmaker.version` and `CHANGELOG.md` at the main-branch root. The metadata URLs are not live until those actions are complete. For subsequent releases update the ZIP URL, version number and changelog in step with mod_info.json. Test a local older Version Checker-enabled installation to verify an update appears and downloads the correct playable asset.
+
+### V0.9.50 — Hull transfer compatibility
+Test damage-triggered Rammer detachment with boosted max HP and other modules with or without external stat changes. Replacements should spawn at 30% of their own max hull, retaining armor damage. On retreat, compare the attached HP number with the released HP (capped at new max). Verify an 80 DP base with no Pathmaker +15 DP surcharge; effective recovery supplies remain 65 before other modifiers. For future public release use tag v0.9.50 and the exact corresponding public asset name in pathmaker.version. No live update check until publishing.
+
+### V0.9.51 — Discovery
+Start a fresh normal Nexerelin campaign, verify the log contains one placement message, then locate the wreck in a reachable, uninhabited non-core system near a planet. Verify the dialog, native recovery, intact module setup and no replacement wreck after recovery, abandonment, or save/reload. New campaigns with different seeds can choose different eligible planets. Start the custom Pathmaker campaign and verify no discovery wreck is created. Load an existing campaign with a Pathmaker in the active fleet or storage and verify no extra wreck appears. Load a backed-up existing campaign without one and verify placement. Old campaigns with a Pathmaker that was lost before this patch cannot be identified reliably. Test recruitment at -51, -50, -49 and neutral reputation. Headless tests cover filters, selection, persistent markers and recruitment boundary; game world placement and UI are not simulated.
+
+
+### V0.9.52 — Guaranteed recovery
+Locate the discovery wreck with zero story points; verify ordinary recovery is available. Cancel the ship picker and leave the interaction, save/reload, and return after time passes. Verify the same wreck remains recoverable. Recover the ship and verify no duplicate appears on reload. Repeat with an unrecovered v0.9.51 wreck in a backed-up existing campaign. Check normal repair requirements and D-mods. Headless tests verify policy flags, persistence tags and idempotent migration without replacing ship entries; the live recovery dialog is not simulated.
+
+
+### V0.9.53 — Refit slot outlines
+Open a backed-up campaign in refit, select each attached module, and verify all empty and equipped slot outlines appear above its artwork without requiring hover. Test weapon picker, hover/arcs, zoom, switching back to core, different UI scaling and other ships. Verify both docked and fleet refit and leave the refit tab; ensure no overlays remain elsewhere. Test a damaged/recovered Pathmaker and a clean custom start. Native UI is not available in the headless test environment; 26 checks exercise scope/version policy only. The isolated bridge uses RC10 native UI classes and disables itself on any exception or linkage failure, retaining normal refit.
+
+
+### V0.9.54 — Panel-local refit redraw
+Repeat v0.9.53 checklist, including refit while docked versus in space. Check weapon picker and other ship UI, module switching, returning to core, zoom and closing refit. The new panel is in the native refit hierarchy instead of a global late draw pass. If outlines still do not appear, inspect starsector.log for “Pathmaker refit slot overlay rendered” or “Pathmaker refit overlay disabled”; no repeated frame logging. Native UI requires the game runtime.
+
+### V1.0.0 release
+
+Same functional source and assets as v0.9.54; re-run the headless regression suite and verify ZIP contents. Player confirmed the module refit overlay and normal discovery in the test cycle. Back up an existing campaign before upgrading; verify loading, the normal discovery wreck and the custom start's exclusion, AI combat, detachment and retreat. Verify the launcher shows 1.0.0 and test TriOS download after publishing the matching GitHub tag and attachment. Native full-campaign and arbitrary mod-combination coverage is not established.

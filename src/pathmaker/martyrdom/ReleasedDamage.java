@@ -13,10 +13,11 @@ import org.lwjgl.util.vector.Vector2f;
 final class ReleasedDamage {
     private ReleasedDamage() {}
 
-    static void transfer(ShipAPI attached, ShipAPI released) {
-        // Preserve absolute hull damage, including damage incurred during the release delay.
+    static void transfer(ShipAPI attached, ShipAPI released, boolean damageTriggered) {
+        // Damage release starts at 30% of the replacement's own hull, even when mods change max HP.
+        // Retreat preserves current absolute HP, not damage taken relative to an unrelated hull maximum.
         float maxHull = released.getMaxHitpoints();
-        float remainingHull = attached.getHitpoints() + (maxHull - attached.getMaxHitpoints());
+        float remainingHull = damageTriggered ? maxHull * Martyrdom.RELEASE_HULL_LEVEL : attached.getHitpoints();
         released.setHitpoints(Math.max(0f, Math.min(maxHull, remainingHull)));
         copyArmor(attached.getArmorGrid(), released.getArmorGrid());
         released.syncWithArmorGridState();

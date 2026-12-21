@@ -1,21 +1,35 @@
 # Pathmaker
 
-**Public alpha v0.9.48 — by Fondofwisdom**
+**Version 1.0.0 — official release — by Fondofwisdom**
 
-Pathmaker is a modular Luddic Path crusade fortress for Starsector. Six vessels form a single warship, protected by eight orbital shield Guardians. Damaged modules detach and make a final attack; the core can escape stern-first using Ludd's Reversal.
+Pathmaker is a modular Luddic Path crusade ship for Starsector. Six vessels form a single warship, protected by eight orbital shield Guardians. Damaged modules detach and make a final attack; the core can escape stern-first using Ludd's Reversal.
 
 ## Requirements and installation
 
 - Starsector 0.98.5a-RC10
 - Nexerelin 0.12.3c (required)
 
-Download the playable ZIP from GitHub Releases, extract the mod folder into Starsector's `mods` directory, and enable Pathmaker and Nexerelin in the launcher. Select **The Pathmaker** custom start in Nexerelin. Back up existing campaigns before updating; a restart is not expected to be necessary for this patch.
+Download the playable ZIP from [GitHub Releases](https://github.com/fondofwisdom-svg/Pathmaker/releases), extract the mod folder into Starsector's `mods` directory, and enable Pathmaker and Nexerelin in the launcher. Select **The Pathmaker** custom start in Nexerelin, or discover the unique Pathmaker wreck in a normal campaign. The wreck is placed near a randomly selected non-core, uninhabited-system planet and is always eligible for ordinary recovery without a story point. It does not expire, so you can leave and return. Native recovery condition and repair costs still apply. The custom start excludes the wreck. Back up existing campaigns before updating; The internal mod ID and hull identities are unchanged from the test builds.
 
-## Alpha testing
+TriOS and compatible version checkers can detect updates and download the playable release ZIP after the corresponding GitHub release and version metadata are published.
+
+## Features
+
+- Six connected vessels, heavy armor, and eight orbital Guardian shield drones.
+- Autonomous martyr attacks from damaged detachable modules; emergency stern-first retreat sacrifices remaining modules.
+- Ludd's Answer (spinal siege cannon), Breath (defense-stripping flamethrowers), Prayers (guided EMP missiles), and Stare (integrated point defense).
+- Custom combat weapon housings, recoil and launch animations.
+- Designed to fight under AI control as well as manual piloting.
+
+## Faithful Flock
+
+Volunteer recruitment functions as long as Luddic Path reputation is above -50, regardless of commission. Recruitment rates and fleet capacity limits are unchanged.
+
+## Feedback and maintenance
 
 Feedback on combat balance, AI engagement, Guardian formation, module detachment, retreat, campaign logistics and compatibility is welcome. Include reproduction steps, game/mod versions, relevant screenshots and crash logs (remove private information).
 
-Known limitations: extreme inward Breath angles can intersect the core outline; self-damage has not been independently ruled out. Revised exhaust alignment, sensor base values, release collision timing, and behavior after acquisition of D-mods require native verification. Fighter layering was confirmed in campaign testing of v0.9.44. Headless tests do not replace native gameplay verification.
+The v0.9.54 module refit outline fix was confirmed in player testing, as were the normal campaign discovery feature, fighter layering and missile tracking fixes. Release 1.0.0 retains the tested gameplay code. Exhaust alignment and applicable D-mod inheritance are possible future improvements. Compatibility with every mod combination and a complete campaign cannot be guaranteed; headless tests supplement, not replace, native gameplay testing.
 
 ## Development
 

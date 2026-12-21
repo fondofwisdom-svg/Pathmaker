@@ -1,0 +1,11 @@
+{
+  "masterVersionFile": "https://raw.githubusercontent.com/fondofwisdom-svg/Pathmaker/main/pathmaker.version",
+  "modName": "Pathmaker",
+  "modVersion": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "directDownloadURL": "https://github.com/fondofwisdom-svg/Pathmaker/releases/download/v1.0.0/Pathmaker-1.0.0-Fondofwisdom.zip",
+  "changelogURL": "https://raw.githubusercontent.com/fondofwisdom-svg/Pathmaker/main/CHANGELOG.md"
+}

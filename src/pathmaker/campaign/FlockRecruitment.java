@@ -21,8 +21,12 @@ public class FlockRecruitment implements EveryFrameScript {
         return 1;
     }
 
+    public static boolean canRecruit(float pathReputation) {
+        return pathReputation > -0.5f;
+    }
+
     public static int boundedRecruitment(float pathReputation, int rate, int freeCrewSpace) {
-        return pathReputation >= 0.5f ? Math.max(0, Math.min(rate, freeCrewSpace)) : 0;
+        return canRecruit(pathReputation) ? Math.max(0, Math.min(rate, freeCrewSpace)) : 0;
     }
 
     @Override public void advance(float amount) {
@@ -35,7 +39,7 @@ public class FlockRecruitment implements EveryFrameScript {
         CampaignFleetAPI fleet = sector.getPlayerFleet();
         if (fleet == null || fleet.isInHyperspace() || fleet.getContainingLocation() == null) return;
         float reputation = sector.getPlayerFaction().getRelationship(Factions.LUDDIC_PATH);
-        if (reputation < 0.5f || fleet.getCargo().getFreeCrewSpace() <= 0) return;
+        if (!canRecruit(reputation) || fleet.getCargo().getFreeCrewSpace() <= 0) return;
         boolean hasFlock = false;
         for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
             if (!member.isMothballed() && member.getVariant().hasHullMod(HULLMOD_ID)) {

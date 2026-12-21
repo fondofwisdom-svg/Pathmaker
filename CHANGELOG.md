@@ -1,3 +1,49 @@
+## V1.0.0 — Official release
+
+- Promote the player-tested v0.9.54 build to the first stable release without changing combat code, ship stats, assets or saved-data identities.
+- The unique persistent Pathmaker wreck is discoverable near a random eligible planet outside the core worlds, always recoverable without a story point. The Nexerelin custom start remains available and excludes the discovery wreck.
+- Add discovery and custom-start story text; Faithful Flock volunteers can join while Luddic Path reputation is above -50.
+- Weapon-slot indicators render above selected module hulls in refit; the v0.9.54 fix was confirmed by the player.
+- The core uses a native 80 DP base, with 65 effective recovery supplies. Damage-triggered detachments spawn with 30% maximum hull; retreat releases preserve current hull capped at replacement maximum. Armor damage is retained.
+- Update mod and version-checker metadata, release download URL, and documentation. No new dependencies.
+
+## V0.9.54 — Refit panel-local slot outline test
+- Replace the unsuccessful campaign-level slot redraw with a small non-interactive render panel inside the native refit UI, ordered after its ship display. This uses the normal ship's hull-first, indicators-last draw order within the selected module view.
+- Synchronize via transient campaign script (including pause) and UI callback. Scope remains the five selected Pathmaker modules only, including D-hulls. Log the first successful native slot redraw or a one-time fail-open diagnostic.
+- No changes to hull geometry, weapons, variants, combat rendering or saved-data schema. Native UI verification pending.
+
+## V0.9.53 — Module refit slot outlines (test)
+- Redraw the native weapon-slot controls above the selected Pathmaker module's sprite, after the RC10 refit renderer's hull pass. Includes existing D-hulls; not applied to the core, released modules or other ships.
+- Use a transient refit-only UI listener with an isolated RC10-specific bridge and one-time failure fallback. No new required mods or saved-data changes.
+- Preserve slot positions, arcs, type, size, sprite art, weapon selection behavior and combat rendering. Native UI verification pending.
+
+## V0.9.52 — Guaranteed discovery recovery
+- Explicitly guarantee ordinary recovery of the unique discovery wreck, with no story point requirement or random recovery selection.
+- Keep the wreck persistent, exclude random mission targeting, and allow leaving the recovery dialog without consuming the wreck.
+- Update unrecovered v0.9.51 discovery wrecks on load without duplicating or respawning ships. Native battered condition and repair requirements are unchanged.
+- No combat or balance changes. Native campaign verification pending.
+
+## V0.9.51 — Discovery test
+- Add one recoverable Pathmaker wreck in orbit of a seeded random planet in an eligible uninhabited non-core system after campaign generation, including existing campaigns when no Pathmaker is detected.
+- Persist a one-time placement marker; never respawn a recovered or lost wreck. The Nexerelin Pathmaker start records a persistent exclusion. Existing core hulls in active fleets or accessible storage also suppress placement.
+- Native recovery dialogue now includes the approved discovery narrative. The custom start displays its own narrative.
+- The Faithful Flock recruits above -50 Luddic Path reputation instead of requiring +50. Daily recruitment rates and capacity limits remain the same.
+- Wreck uses native battered condition, ordinary recovery and standard D-mod/weapon pruning; no new hard dependencies or combat changes.
+- Headless regression and package verification passed. Native discovery, recovery and save/reload testing remain pending. Older campaigns where a Pathmaker was lost, sold or removed before this patch cannot always be identified as prior Pathmaker starts.
+
+## V0.9.50 — Damage release HP compatibility
+- Damage-triggered detachments start at exactly 30% of the replacement hull's maximum HP. Retreat-triggered detachments retain the attached module's current absolute HP, capped at the replacement maximum. The trigger is latched when detachment begins; a damage release already underway remains a damage release if retreat is subsequently ordered.
+- Preserve actual armor deficit, ammo, cooldown, aim, repaired weapons and engines, existing release delay, damage protection and collision behavior. Avoid replacement ships spawning dead due to mismatched max hull values from external modifiers.
+- Set 80 DP as the native recovery-supply base (used by the game for deployment cost); retain 65 effective recovery supplies using a -15 recovery-only modifier and remove the previous DP surcharge. Fleet-generation points unchanged.
+- All changes are local test candidates pending native verification.
+
+## V0.9.49 — Martyr release and deployment balance
+- Once the release threshold is crossed (30% hull) or retreat release begins, block further native hull hits to the still-attached module until the existing release delay completes (0.8s normally, 0.12s on retreat). Applies to all five detachable modules. No hull healing, armor reset, extra collision immunity, post-release immunity or attack balance changes.
+- Existing release failure cleanup removes protection and the listener.
+- Raise the core deployment cost from 65 to 80 DP using the native deployment-cost modifier. Keep recovery supplies, fleet-generation points and combat stats unchanged.
+- Add Version Checker metadata for TriOS update notifications, direct playable ZIP downloads and changelog support. Requires publishing the matching version metadata and release asset on GitHub.
+- Native gameplay and live update-download confirmation pending.
+
 ## V0.9.48 — Breath rotating arc correction
 - Convert hull-relative turret slot bearings to world-space bearings before targeting, fixing missed targets after the Pathmaker turns. Keep both mirrored arcs, force-fire behavior, actual cone gating and hard flux unchanged. Added 72 headless checks across six Hunter hull identities and four world headings. Native gameplay verification pending.
 

@@ -18,6 +18,17 @@ public class StareModPlugin extends BaseModPlugin {
     @Override public void onGameLoad(boolean newGame) {
         if (newGame) pathmaker.nex.PathmakerStart.finish();
         com.fs.starfarer.api.campaign.SectorAPI sector = com.fs.starfarer.api.Global.getSector();
+        try {
+            pathmaker.campaign.PathmakerDiscovery.ensure(sector);
+        } catch (RuntimeException ex) {
+            com.fs.starfarer.api.Global.getLogger(StareModPlugin.class).warn("Pathmaker discovery could not initialize; will retry on load.", ex);
+        }
+        // Refit-only UI attachment; neither registration is serialized.
+        sector.getListenerManager().removeListenerOfClass(pathmaker.housings.RefitSlotOverlay.class);
+        sector.removeTransientScriptsOfClass(pathmaker.housings.RefitSlotOverlay.class);
+        pathmaker.housings.RefitSlotOverlay slotOverlay = new pathmaker.housings.RefitSlotOverlay();
+        sector.addTransientScript(slotOverlay);
+        sector.getListenerManager().addListener(slotOverlay, true);
         if (!sector.hasScript(pathmaker.campaign.FlockRecruitment.class)) {
             sector.addScript(new pathmaker.campaign.FlockRecruitment());
         }

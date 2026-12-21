@@ -14,8 +14,11 @@ public class FlockRecruitmentTest {
         check(FlockRecruitment.colonyRate(Factions.PLAYER,false),3,"Player faction rate");
         check(FlockRecruitment.colonyRate(Factions.INDEPENDENT,true),3,"Player-owned market rate");
         check(FlockRecruitment.colonyRate(Factions.INDEPENDENT,false),1,"Other populated market rate");
-        check(FlockRecruitment.boundedRecruitment(.49f,5,400),0,"Reputation below threshold");
-        check(FlockRecruitment.boundedRecruitment(.5f,5,400),5,"Reputation exactly at threshold");
+        check(FlockRecruitment.boundedRecruitment(-.51f,5,400),0,"Hostile reputation");
+        check(FlockRecruitment.boundedRecruitment(-.5f,5,400),0,"Exactly hostile threshold");
+        check(FlockRecruitment.boundedRecruitment(-.49f,5,400),5,"Just above hostile threshold");
+        check(FlockRecruitment.boundedRecruitment(0f,5,400),5,"Neutral reputation");
+        check(FlockRecruitment.boundedRecruitment(.5f,5,400),5,"Positive reputation");
         check(FlockRecruitment.boundedRecruitment(.75f,0,400),0,"Empty system rate");
         check(FlockRecruitment.boundedRecruitment(.75f,5,2),2,"Crew capacity clamp");
         check(FlockRecruitment.boundedRecruitment(.75f,5,0),0,"Full fleet capacity");

@@ -40,8 +40,14 @@ public class PathmakerStart extends CustomStart {
         setup.randomStartLocation = true;
         if (setup.factions != null) setup.factions.put(Factions.LUDDIC_PATH, true);
         creation.addScriptBeforeTimePass(new Script() {
-            @Override public void run() { Global.getSector().getMemoryWithoutUpdate().set(PENDING, true); }
+            @Override public void run() { Global.getSector().getMemoryWithoutUpdate().set(PENDING, true); pathmaker.campaign.PathmakerDiscovery.markCustomStart(Global.getSector()); }
         });
+        dialog.getTextPanel().addParagraph("For years, the scattered faithful have labored in secret, surrendering their wealth, their livelihoods, and sometimes their lives to a single undertaking.");
+        dialog.getTextPanel().addParagraph("The result is the Pathmaker, a testament to the determination of mankind when united by faith. Six vessels bound together in common purpose, each prepared to make the ultimate sacrifice.");
+        dialog.getTextPanel().addParagraph("You have been entrusted with its command. Your holds are stocked, your congregation assembled, and your crew awaits its first orders.");
+        dialog.getTextPanel().addParagraph("The elders offer no instructions as to your destination. Only a reminder of the responsibility placed upon your shoulders:");
+        dialog.getTextPanel().addParagraph("Where there is no righteous path, one must be made.");
+        dialog.getTextPanel().addParagraph("The crusade is yours to lead.");
         dialog.getTextPanel().addParagraph("The Pathmaker awaits: 600 crew, 200 supplies, 600 fuel and 30,000 credits. You begin under a Luddic Path commission.");
         FireBest.fire(null, dialog, memoryMap, "NewGameBackgroundSelection");
     }
@@ -50,6 +56,7 @@ public class PathmakerStart extends CustomStart {
     public static void finish() {
         SectorAPI sector = Global.getSector();
         if (!sector.getMemoryWithoutUpdate().getBoolean(PENDING)) return;
+        pathmaker.campaign.PathmakerDiscovery.markCustomStart(sector);
         CampaignFleetAPI fleet = sector.getPlayerFleet();
         if (fleet == null) return;
         NexUtilsFaction.grantCommission(Factions.LUDDIC_PATH);

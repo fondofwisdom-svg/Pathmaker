@@ -21,6 +21,7 @@ import com.fs.starfarer.api.combat.listeners.HullDamageAboutToBeTakenListener;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.fleet.FleetMemberType;
 import com.fs.starfarer.api.input.InputEventAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Stats;
 import com.fs.starfarer.api.loading.VariantSource;
 import java.awt.Color;
 import java.util.ArrayList;
@@ -52,6 +53,10 @@ public class Martyrdom extends BaseHullMod {
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
         if (hullSize != ShipAPI.HullSize.CRUISER) return;
+        // Native DP uses the recovery-supply base (80); actual recovery costs use the modified stat.
+        // Remove any legacy DP bonus and retain the approved 65-supply recovery cost.
+        stats.getDynamic().getMod(Stats.DEPLOYMENT_POINTS_MOD).unmodify(id);
+        stats.getSuppliesToRecover().modifyFlat(id, -15f);
         stats.getSensorProfile().unmodifyFlat(id);
         stats.getSensorProfile().setBaseValue(150f);
         stats.getSensorStrength().unmodifyFlat(id);
@@ -102,12 +107,12 @@ public class Martyrdom extends BaseHullMod {
         boolean releasePending = false;
         boolean spent = false;
 
-        // Called before each hull hit; returning true cancels it. Clamps the first hit to 30% hull, then blocks only lethal hits.
+        // Clamp the triggering hit to 30%, then cancel hull hits until the replacement has spawned.
         // Never restore hull that was already lost.
         @Override
         public boolean notifyAboutToTakeHullDamage(Object param, ShipAPI ship, Vector2f point, float damageAmount) {
             if (spent) return false;
-            if (releasePending) return damageAmount >= ship.getHitpoints();
+            if (releasePending) return true;
             if (ship.getHitpoints() - damageAmount <= ship.getMaxHitpoints() * RELEASE_HULL_LEVEL) {
                 ship.setHitpoints(Math.min(ship.getHitpoints(), ship.getMaxHitpoints() * RELEASE_HULL_LEVEL));
                 releasePending = true;
@@ -122,6 +127,7 @@ public class Martyrdom extends BaseHullMod {
         final Threshold threshold = new Threshold();
         float releaseTimer = -1;
         boolean released = false;
+        boolean damageTriggered = false;
     }
 
     // Combat plugin (engine.addPlugin), so advance() runs every frame; handles every Pathmaker core in the battle.
@@ -254,8 +260,9 @@ public class Martyrdom extends BaseHullMod {
             }
             if (state.released) return;
 
-            if (state.releaseTimer < 0 && (retreating || state.threshold.releasePending || module.getHullLevel() <= RELEASE_HULL_LEVEL)) {
-                beginRelease(engine, module, state);
+            if (state.releaseTimer < 0) {
+                boolean damageTriggered = state.threshold.releasePending || module.getHullLevel() <= RELEASE_HULL_LEVEL;
+                if (damageTriggered || retreating) beginRelease(engine, module, state, damageTriggered);
             }
             if (state.releaseTimer < 0) return;
             state.releaseTimer += amount;
@@ -277,7 +284,9 @@ public class Martyrdom extends BaseHullMod {
         }
 
         // Protects the module, forces a vent as the visible warning and shows floating text.
-        private static void beginRelease(CombatEngineAPI engine, ShipAPI module, ModuleState state) {
+        private static void beginRelease(CombatEngineAPI engine, ShipAPI module, ModuleState state, boolean damageTriggered) {
+            // Latch the cause before setting the pending flag; later retreat orders do not change it.
+            state.damageTriggered = damageTriggered;
             state.releaseTimer = 0;
             state.threshold.releasePending = true;
             setReleaseProtection(module, true);
@@ -450,7 +459,7 @@ public class Martyrdom extends BaseHullMod {
             releasedShip.setOwner(core.getOwner());
             releasedShip.setAlly(releasedIsAlly(core));
             releasedShip.setHoldFire(false);
-            ReleasedDamage.transfer(attachedModule, releasedShip);
+            ReleasedDamage.transfer(attachedModule, releasedShip, state.damageTriggered);
             copyWeaponState(releasedShip, attachedWeaponsBySlot);
             if (engine.getCustomData().containsKey(DAMAGE_TEST_KEY)) {
                 ReleasedDamage.logTransfer(attachedModule, releasedShip);

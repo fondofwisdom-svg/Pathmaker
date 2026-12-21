@@ -38,7 +38,7 @@ public final class BugRegressionTest {
         hp[0]=400;listener=construct(type,new Class<?>[0]);
         check("crossing threshold clamps at 30 percent",(Boolean)hit.invoke(listener,null,ship,null,150f)&&near(hp[0],300));
         check("pending lethal hit cancels",(Boolean)hit.invoke(listener,null,ship,null,500f));
-        check("pending nonlethal hit allowed",!(Boolean)hit.invoke(listener,null,ship,null,20f));
+        check("pending nonlethal hit cancels", (Boolean)hit.invoke(listener,null,ship,null,20f) && near(hp[0],300));
     }
     static void breath() throws Exception {
         Method hull=method(cls("weapons.breath.BreathAI"),"isStarboardBreathHull",String.class);
